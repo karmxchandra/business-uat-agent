@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "records": {
+    "etihad.en-in.passenger-count-and-cabin-options-panel": {
+      "key": "etihad.en-in.passenger-count-and-cabin-options-panel",
+      "app": "etihad",
+      "page": "en-in",
+      "target": "Passenger-count and cabin options panel",
+      "locator": {
+        "strategy": "text",
+        "value": "Passenger-count and cabin options panel",
+        "exact": true
+      },
+      "verifiedAt": "2026-11-22T07:43:19.475Z",
+      "reuseCount": 0,
+      "missCount": 1,
+      "repairCount": 0,
+      "failureCount": 0,
+      "status": "unresolved"
+    },
+    "etihad.en-in.guests-and-cabin-field": {
+      "key": "etihad.en-in.guests-and-cabin-field",
+      "app": "etihad",
+      "page": "en-in",
+      "target": "Guests and Cabin field",
+      "locator": {
+        "strategy": "text",
+        "value": "Guests and Cabin field",
+        "exact": true
+      },
+      "verifiedAt": "2026-11-23T05:34:04.641Z",
+      "reuseCount": 0,
+      "missCount": 1,
+      "repairCount": 0,
+      "failureCount": 0,
+      "status": "unresolved"
+    }
+  }
+}

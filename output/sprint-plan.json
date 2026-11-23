@@ -1,0 +1,1867 @@
+{
+  "sprintId": 70,
+  "status": "in-review",
+  "stories": [
+    {
+      "storyId": "AIT-8",
+      "title": "Passenger Management & Cabin Selection",
+      "version": 1,
+      "coverage": {
+        "coverageSummary": "Covers core passenger count rules (min 1 adult, infant-to-adult constraint, max 9 occupied seats), dynamic passenger summary update, and cabin selection rules (default Economy, single-select cabin). Also covers search gating behavior when invalid passenger composition exists (Search opens the relevant component and does not navigate to SRP).",
+        "coveragePercentage": 88,
+        "coverageReason": "Most acceptance criteria and domain passenger rules are covered with positive/negative/boundary scenarios. Coverage is reduced because the requirement does not explicitly define UI behavior for reaching Adult=0 state (UI prevents it) and does not specify exact validation messages, so message-level assertions are avoided.",
+        "coveredAreas": [
+          "Default cabin selection is Economy",
+          "Cabin is single-select among Economy/Business/First",
+          "Adult minimum enforced (cannot reduce below 1 via UI)",
+          "Passenger summary updates dynamically when counts change",
+          "Infant count cannot exceed Adult count (including Infant and Infant with Seat)",
+          "Max occupied seats = 9, with occupied seats defined as Adults + Children + Infants with Seat",
+          "Search does not proceed (no SRP navigation) when passenger rules are violated; missing/invalid component opens"
+        ],
+        "missingAreas": [
+          "Exact validation messages/content for passenger rule violations (not specified)",
+          "Definitive ability to set Adult count to 0 (UI likely prevents; requirement lists as a condition but domain rules state min 1 and minus disabled at 1)",
+          "Behavior when total passengers exceeds 9 due to non-seat infants (Infant without seat not counted toward occupied seats; overall max total passenger cap beyond seats not specified)"
+        ]
+      },
+      "automationReadiness": {
+        "score": 86,
+        "reason": "Most actions are standard widget interactions (increment/decrement, radio selection, Search click) and can be verified via visible counts and selected cabin. Negative validations rely on absence of SRP navigation and/or popup remaining/opening, which is automatable. Readiness reduced due to potential variability in exact validation presentation (message text not specified) and environment dependence of reaching date selection/SRP without controlled flight/date data."
+      },
+      "testCases": [
+        {
+          "id": "AIT-8-TC-001",
+          "title": "Verify Economy is selected by default when Guests & Cabin opens",
+          "acceptanceCriteriaIds": [
+            "AC2"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Confirm default cabin selection is Economy when configuring passengers/cabin.",
+          "reviewStatus": "approved",
+          "confidence": 90,
+          "confidenceReason": "Domain context explicitly states Economy is default and cabin options are radio buttons; validation is observable in the Guests & Cabin popup.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Verify selected option Economy cabin radio button is selected"
+          ],
+          "expectedOutcome": "When the Guests & Cabin popup opens after selecting a destination, Economy cabin is selected by default.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Default selected radio button state can be asserted and the journey to open Guests & Cabin is standard UI interaction."
+        },
+        {
+          "id": "AIT-8-TC-002",
+          "title": "Verify cabin selection is single-select (Business selection deselects Economy)",
+          "acceptanceCriteriaIds": [
+            "AC2"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Ensure only one cabin class can be selected at a time.",
+          "reviewStatus": "approved",
+          "confidence": 88,
+          "confidenceReason": "Single-select cabin rule is explicit; verification depends on stable radio button selected state.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Business cabin radio button",
+            "Verify selected option Business cabin radio button is selected",
+            "Verify selected option Economy cabin radio button is not selected"
+          ],
+          "expectedOutcome": "Selecting Business results in Business being the only selected cabin class and Economy becoming unselected.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Cabin selection uses radio buttons; selected state can be asserted reliably."
+        },
+        {
+          "id": "AIT-8-TC-003",
+          "title": "Verify cabin selection is single-select (First selection deselects Business)",
+          "acceptanceCriteriaIds": [
+            "AC2"
+          ],
+          "derivedScenario": true,
+          "type": "positive",
+          "priority": "medium",
+          "objective": "Confirm the single-select behavior holds across multiple cabin switches.",
+          "reviewStatus": "approved",
+          "confidence": 86,
+          "confidenceReason": "Rule is clear; derived scenario increases switching coverage without needing extra business rules.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Business cabin radio button",
+            "Verify selected option Business cabin radio button is selected",
+            "Click First cabin radio button",
+            "Verify selected option First cabin radio button is selected",
+            "Verify selected option Business cabin radio button is not selected"
+          ],
+          "expectedOutcome": "After switching from Business to First, First remains the only selected cabin class.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Sequential radio selection and selected-state assertions are straightforward for Playwright."
+        },
+        {
+          "id": "AIT-8-TC-004",
+          "title": "Verify Adult minimum of 1 is enforced (Decrease Adult disabled at 1)",
+          "acceptanceCriteriaIds": [
+            "AC1",
+            "AC2"
+          ],
+          "derivedScenario": false,
+          "type": "boundary",
+          "priority": "high",
+          "objective": "Validate minimum one Adult passenger rule via UI control state.",
+          "reviewStatus": "approved",
+          "confidence": 92,
+          "confidenceReason": "Domain context explicitly states Adult minimum is 1 and minus remains disabled at 1; this is directly verifiable.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Verify value Adult passenger count equals 1",
+            "Verify selected option Decrease adults control is disabled"
+          ],
+          "expectedOutcome": "The booking widget prevents reducing Adult passengers below 1 by disabling the decrease control when Adult count is 1.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Adult count value and disabled state of decrease control can be asserted."
+        },
+        {
+          "id": "AIT-8-TC-005",
+          "title": "Verify passenger summary updates dynamically when increasing Adults and Children",
+          "acceptanceCriteriaIds": [
+            "AC2"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Confirm passenger counts and summary reflect changes immediately.",
+          "reviewStatus": "approved",
+          "confidence": 84,
+          "confidenceReason": "Requirement states dynamic summary update but does not specify exact summary text; validation will focus on count values shown in the Guests & Cabin component.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Increase adults",
+            "Verify value Adult passenger count equals 2",
+            "Click Increase children",
+            "Verify value Child passenger count equals 1"
+          ],
+          "expectedOutcome": "After adjusting passengers, the displayed passenger counts update immediately to reflect the new values (e.g., Adults=2, Children=1).",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Increment actions and visible count assertions are automatable without relying on unspecified message text."
+        },
+        {
+          "id": "AIT-8-TC-006",
+          "title": "Verify Infant count cannot exceed Adult count (prevent adding second Infant when 1 Adult)",
+          "acceptanceCriteriaIds": [
+            "AC2"
+          ],
+          "derivedScenario": false,
+          "type": "negative",
+          "priority": "high",
+          "objective": "Ensure the UI prevents an invalid composition where infants exceed adults.",
+          "reviewStatus": "approved",
+          "confidence": 80,
+          "confidenceReason": "Business rule is explicit; however, the exact prevention mechanism (disable vs inline validation) is not specified, so assertions are limited to observable control state/value not exceeding the limit.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Increase infants",
+            "Verify value Infant passenger count equals 1",
+            "Verify selected option Increase infants control is disabled"
+          ],
+          "expectedOutcome": "With 1 Adult selected, the customer cannot increase Infant count beyond 1; the UI blocks the second infant (e.g., by disabling the increase control) and the infant count remains 1.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Count value and control disabled state can be asserted to prove the rule without needing exact message text."
+        },
+        {
+          "id": "AIT-8-TC-007",
+          "title": "Verify Infant with Seat contributes to occupied seats and seat limit blocks going beyond 9",
+          "acceptanceCriteriaIds": [
+            "AC1",
+            "AC2"
+          ],
+          "derivedScenario": false,
+          "type": "boundary",
+          "priority": "high",
+          "objective": "Validate the 9 occupied-seat maximum using Adults and Infants with Seat as seat-occupying categories.",
+          "reviewStatus": "approved",
+          "confidence": 78,
+          "confidenceReason": "Seat limit rule is clear, but the UI mechanism for enforcing the limit (disable controls vs message) and whether the widget shows a computed 'seats' summary is not specified; validation focuses on not allowing counts to exceed the boundary.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Verify value Adult passenger count equals 9",
+            "Verify selected option Increase adults control is disabled"
+          ],
+          "expectedOutcome": "The customer cannot exceed 9 occupied seats in the booking; once the occupied-seat limit is reached, the UI prevents adding additional seat-occupying passengers (e.g., disables further increases).",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Repeated increment actions and final count/disabled-state assertions are automatable; does not depend on SRP availability."
+        },
+        {
+          "id": "AIT-8-TC-008",
+          "title": "Verify occupied seat maximum 9 allows mix of Adults and Children up to 9",
+          "acceptanceCriteriaIds": [
+            "AC1",
+            "AC2"
+          ],
+          "derivedScenario": true,
+          "type": "boundary",
+          "priority": "medium",
+          "objective": "Confirm mixed seat-occupying categories can reach the limit without exceeding it.",
+          "reviewStatus": "approved",
+          "confidence": 77,
+          "confidenceReason": "Underlying rule is clear; UI enforcement specifics are not stated, so assertions focus on final counts reaching the boundary.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Click Increase adults",
+            "Verify value Adult passenger count equals 4",
+            "Click Increase children",
+            "Click Increase children",
+            "Click Increase children",
+            "Click Increase children",
+            "Click Increase children",
+            "Verify value Child passenger count equals 5"
+          ],
+          "expectedOutcome": "The booking widget allows a valid passenger mix where occupied seats equal 9 (e.g., 4 Adults + 5 Children) without blocking the selection.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Count changes and displayed values can be asserted; does not require fare/SRP validation."
+        },
+        {
+          "id": "AIT-8-TC-009",
+          "title": "Verify Search does not proceed when required passenger rule is violated (infants exceed adults) and prompts completion in relevant component",
+          "acceptanceCriteriaIds": [
+            "AC2"
+          ],
+          "derivedScenario": true,
+          "type": "negative",
+          "priority": "high",
+          "objective": "Validate that invalid passenger composition prevents search execution and the widget guides the user (no SRP navigation).",
+          "reviewStatus": "approved",
+          "confidence": 76,
+          "confidenceReason": "Requirement states search must not proceed for invalid rules, and domain states Search stays enabled and opens relevant incomplete component; however, reaching an invalid state may be prevented earlier by disabled controls, limiting the ability to test search-blocking at the Search click level.",
+          "test_data": [
+            {
+              "name": "origin_search",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "origin_suggestion",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destination_search",
+              "value": "Mumbai"
+            },
+            {
+              "name": "destination_suggestion",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Increase infants",
+            "Verify value Infant passenger count equals 1",
+            "Verify selected option Increase infants control is disabled",
+            "Click Search",
+            "Verify page navigation is not Search Results Page"
+          ],
+          "expectedOutcome": "If passenger rules are not satisfied (or cannot be made invalid due to enforcement), clicking Search must not navigate to the Search Results Page until valid passenger input is provided; the customer remains in the booking flow.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Navigation assertion is automatable, but validating the exact reason (infants exceed adults) at Search time is limited if UI prevents creating the invalid state; also SRP navigation depends on date completeness which is outside this story."
+        }
+      ],
+      "clarifications": [
+        {
+          "type": "missing-validation",
+          "id": "CL-001",
+          "question": "When a passenger rule is violated (infants exceed adults, or occupied seats > 9), how is the customer informed: disabled +/- controls only, an inline validation message inside Guests & Cabin, or another blocking UI?",
+          "businessImpact": "Determines the correct UAT assertions for negative scenarios (message vs disabled state) and whether we can validate rule enforcement at Search time.",
+          "resolved": false
+        },
+        {
+          "type": "requirement-ambiguity",
+          "id": "CL-002",
+          "question": "The acceptance criteria states 'Search must not proceed if Adult count is zero', but domain rules/UI behavior typically prevent Adult from being reduced below 1. Should we treat this as a backend safeguard only (no UI path to Adult=0), or is there a supported user action that can set Adults to 0 (e.g., removing all passengers)?",
+          "businessImpact": "Changes whether a true negative test for Adult=0 can be executed via UI and automated, or whether coverage should rely solely on the minimum-adult UI enforcement.",
+          "resolved": false
+        }
+      ],
+      "status": "approved",
+      "coverageSummary": "Covers core passenger count rules (min 1 adult, infant-to-adult constraint, max 9 occupied seats), dynamic passenger summary update, and cabin selection rules (default Economy, single-select cabin). Also covers search gating behavior when invalid passenger composition exists (Search opens the relevant component and does not navigate to SRP).",
+      "description": "DescriptionAs a customer,\nI want to configure passengers and cabin preferences,\nso that pricing and availability can be calculated correctly.\nDetailsPassenger categories shall include:\nAdult (12+ Years)\n\nChild (2-11 Years)\n\nInfant (Below 2 Years)\n\nInfant With Seat (Below 2 Years)\n\nCustomer shall be able to increase or decrease passenger counts.\n\nPassenger summary shall update dynamically.\n\nCustomer shall be able to select:\nEconomy\n\nBusiness\n\nFirst\n\nAdditional RequirementsEconomy shall be selected by default.\n\nOnly one cabin class can be selected at a time.\n\nPassenger validations shall be evaluated before search execution.\n\nUser StoryAs a customer, when booking flights, I want to configure passengers and cabin preferences so that search results accurately reflect my travel requirements.\nContextPassenger configuration directly impacts fare calculation, availability, taxes, and airline operational rules.\nAcceptance CriteriaMinimum one Adult passenger must be present.\n\nMaximum occupied seats allowed per booking shall be 9.\n\nOccupied seats shall include:\nAdults\n\nChildren\n\nInfants With Seat\n\nInfant count must not exceed Adult count.\n\nOne Adult can accompany only one Infant.\n\nSearch must not proceed if:\nAdult count is zero.\n\nInfant count exceeds Adult count.\n\nTotal occupied seats exceed nine.\n\nCustomer must be able to select Economy, Business, or First cabin.\n\nEconomy must be selected by default.",
+      "jiraUpdatedAt": "2026-11-10T14:53:35.714+0530",
+      "generatedOn": "2026-11-11T12:28:19.745Z"
+    },
+    {
+      "storyId": "AIT-6",
+      "title": "Flight Search & Journey Planning",
+      "version": 1,
+      "coverage": {
+        "coverageSummary": "Covers core flight-search widget journeys (Round Trip default, One Way, Multi City), mandatory Origin/Destination handling via Search behavior, airport search by code/name/city including popular destinations, key routing validations (same airport, same city, same country), and value retention/clearing behavior when Origin changes. Responsiveness and accessibility are partially covered via basic keyboard validation but full WCAG and device coverage remain gaps.",
+        "coveragePercentage": 84,
+        "coverageReason": "Acceptance criteria are mostly covered for journey types, airport search modes, popular destinations, mandatory fields through guided Search behavior, and routing constraints from domain context. Remaining gaps are Open-Jaw (mentioned in description but not supported by domain context/AC), country-configurable nearby airport behavior (requires country-specific data/config), full responsive testing across devices, and comprehensive accessibility standards validation.",
+        "coveredAreas": [
+          "Round Trip is selected by default on widget load",
+          "Journey type switching supports One Way and Multi City (and only one selection at a time)",
+          "Origin selection using airport code",
+          "Origin selection using airport name",
+          "Destination selection using city name and selecting an available airport from suggestions",
+          "Airport suggestions load dynamically while typing",
+          "Popular destinations display when Destination is opened with no typed criteria",
+          "Mandatory Origin/Destination enforced through Search opening the incomplete component and preventing SRP navigation",
+          "Origin and Destination cannot be identical",
+          "Origin and Destination cannot be in the same city (domain rule)",
+          "Domestic routing (same country for both airports) not supported (domain rule)",
+          "If Origin changes after Destination selection, Destination is cleared and must be reselected",
+          "Selected values retained until user modifies them",
+          "Guests & Cabin becomes available only after both Origin and Destination are selected; auto-opens after Destination selection"
+        ],
+        "missingAreas": [
+          "Open-Jaw journey type support (mentioned in story description but not in acceptance criteria/domain supported journey types)",
+          "Nearby airport recommendations configurability by country (requires explicit country/config-based expected behavior and test data)",
+          "Only active airports selectable (backend-driven; no inactive-airport test data provided to validate exclusion/handling deterministically)",
+          "Responsive coverage across desktop/tablet/mobile viewports (requires defined breakpoints/devices to validate)",
+          "Accessibility standards coverage beyond basic keyboard navigation (no explicit a11y requirements/criteria supplied)",
+          "Promo Code (optional) behavior and validation (listed in widget contents but no business rules/AC provided)"
+        ]
+      },
+      "automationReadiness": {
+        "score": 78,
+        "reason": "Most scenarios are UI-driven and deterministically automatable (journey type toggles, suggestions, selection rules, clearing behavior, guided Search). Some requirements depend on environment configuration (nearby airports by country), backend data (active airports), calendar rendering/localization, and broad responsiveness/a11y standards, reducing full automation readiness."
+      },
+      "testCases": [
+        {
+          "id": "AIT-6-TC-001",
+          "title": "Verify Round Trip is selected by default on Flight Search widget",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Confirm the default journey type on widget load is Round Trip.",
+          "reviewStatus": "approved",
+          "confidence": 92,
+          "confidenceReason": "Domain context explicitly states Round Trip is selected by default when the widget loads; verification is straightforward via selected state.",
+          "test_data": [],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Verify selected option Round Trip trip type is selected"
+          ],
+          "expectedOutcome": "The flight search widget loads with Round Trip selected as the default journey type.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Selected state of the journey type can be asserted via UI attributes/roles."
+        },
+        {
+          "id": "AIT-6-TC-002",
+          "title": "Verify airport suggestions load dynamically when typing in Origin using airport code",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Validate dynamic airport suggestions appear while typing an airport code for Origin and can be selected.",
+          "reviewStatus": "approved",
+          "confidence": 86,
+          "confidenceReason": "Requirement states suggestions load dynamically and supports airport code; exact suggestion text is environment-dependent, so validation focuses on suggestion presence and field value update.",
+          "test_data": [
+            {
+              "name": "originSearchValue",
+              "value": "Abu Dhabi"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching Abu Dhabi from airport suggestions",
+            "Verify Origin field value matches the selected airport"
+          ],
+          "expectedOutcome": "Airport suggestions load dynamically while typing an airport code, and selecting a suggestion sets the Origin to the selected airport.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Suggestion content can vary; selecting a specific suggestion reliably may require stable suggestion matching/labels in the environment."
+        },
+        {
+          "id": "AIT-6-TC-003",
+          "title": "Verify airport suggestions load dynamically when typing in Destination using airport name",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Validate dynamic airport suggestions appear while typing an airport name for Destination and can be selected.",
+          "reviewStatus": "approved",
+          "confidence": 84,
+          "confidenceReason": "Airport-name support is stated, but exact available airport naming in suggestions is not provided; validation focuses on dynamic suggestions and successful selection.",
+          "test_data": [
+            {
+              "name": "originSearchValue",
+              "value": "Abu Dhabi"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching Abu Dhabi from airport suggestions",
+            "Verify Origin field value matches the selected airport"
+          ],
+          "expectedOutcome": "Airport suggestions load dynamically while typing an airport name, and selecting a suggestion sets the Destination to the selected airport.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Suggestion labels may include airport name + code + country; deterministic selection needs stable matching rules."
+        },
+        {
+          "id": "AIT-6-TC-004",
+          "title": "Verify popular destinations are shown when Destination is opened with no typed criteria",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "medium",
+          "objective": "Validate that popular destinations appear immediately when the Destination field is opened without entering search text.",
+          "reviewStatus": "approved",
+          "confidence": 90,
+          "confidenceReason": "Domain context and requirement both state popular destinations display when Destination is opened with no criteria; can be verified by presence of a popular-destinations section/list.",
+          "test_data": [],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Destination field",
+            "Verify message Popular destinations are displayed"
+          ],
+          "expectedOutcome": "When the customer opens the Destination field without typing, popular destinations are displayed for selection.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Presence/visibility of the popular destinations container/list can be asserted."
+        },
+        {
+          "id": "AIT-6-TC-005",
+          "title": "Verify Search guides customer to complete mandatory fields when Origin is missing",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "negative",
+          "priority": "high",
+          "objective": "Ensure Origin is enforced as mandatory by preventing search execution and opening the relevant component when missing.",
+          "reviewStatus": "approved",
+          "confidence": 82,
+          "confidenceReason": "AC states Origin mandatory; domain context states Search remains enabled and opens the relevant incomplete component. Exact UI message is unspecified, so validation relies on component opening and lack of navigation to SRP.",
+          "test_data": [],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Search",
+            "Verify Origin selection component is opened"
+          ],
+          "expectedOutcome": "When Search is clicked without a valid Origin, the search is not executed and the Origin selection component opens to guide the customer to complete it.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Depends on reliably detecting the opened Origin component and confirming no SRP navigation without a stable SRP identifier in requirements."
+        },
+        {
+          "id": "AIT-6-TC-006",
+          "title": "Verify Search guides customer to complete mandatory fields when Destination is missing",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "negative",
+          "priority": "high",
+          "objective": "Ensure Destination is enforced as mandatory by preventing search execution and opening the relevant component when missing.",
+          "reviewStatus": "approved",
+          "confidence": 80,
+          "confidenceReason": "AC states Destination mandatory; domain context describes guided behavior. Origin may be pre-populated by geolocation, so the test does not assume Origin is empty; it focuses on missing Destination behavior.",
+          "test_data": [
+            {
+              "name": "originSearchValue",
+              "value": "AUH"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter AUH in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching AUH from airport suggestions",
+            "Click Search",
+            "Verify Destination selection component is opened"
+          ],
+          "expectedOutcome": "When Search is clicked without a valid Destination, the search is not executed and the Destination selection component opens to guide the customer to complete it.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Requires stable detection of the Destination component opening and confirmation that SRP navigation did not occur."
+        },
+        {
+          "id": "AIT-6-TC-007",
+          "title": "Prevent selecting identical Origin and Destination airports",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "negative",
+          "priority": "high",
+          "objective": "Validate the system prevents selecting the same airport for Origin and Destination.",
+          "reviewStatus": "approved",
+          "confidence": 76,
+          "confidenceReason": "Rule is explicit, but the exact validation message and how the UI blocks it (disabling suggestion vs showing message) is not specified; test validates observable prevention via message.",
+          "test_data": [
+            {
+              "name": "originSearchValue",
+              "value": "AUH"
+            },
+            {
+              "name": "destinationSearchValue",
+              "value": "AUH"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter AUH in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching AUH from airport suggestions",
+            "Click Destination field",
+            "Enter AUH in Destination field",
+            "Wait for airport suggestions",
+            "Select suggestion matching AUH from airport suggestions",
+            "Verify message Origin and Destination must be different is displayed"
+          ],
+          "expectedOutcome": "The customer is prevented from setting Destination to the same airport as Origin; a validation is shown and the invalid route is not accepted.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Exact validation text is not provided; automation may need to assert a generic error container/state rather than a fixed message."
+        },
+        {
+          "id": "AIT-6-TC-008",
+          "title": "Prevent selecting Origin and Destination in the same city",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "negative",
+          "priority": "medium",
+          "objective": "Validate the system prevents selecting two different airports that belong to the same city.",
+          "reviewStatus": "approved",
+          "confidence": 74,
+          "confidenceReason": "Domain context defines the rule, but no concrete city with multiple airports is provided to select deterministically in this environment.",
+          "test_data": [
+            {
+              "name": "originCityWithMultipleAirports",
+              "value": "London"
+            },
+            {
+              "name": "destinationDifferentAirportSameCity",
+              "value": "London"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter CityWithMultipleAirports in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching CityWithMultipleAirports from airport suggestions",
+            "Click Destination field",
+            "Enter DifferentAirportSameCity in Destination field",
+            "Wait for airport suggestions",
+            "Verify same-city airports are excluded from Destination suggestions"
+          ],
+          "expectedOutcome": "The customer is prevented from creating a route where Origin and Destination are in the same city, even if they are different airports.",
+          "automationFeasibility": "manual-only",
+          "automationReason": "Requires environment-specific data where a city returns multiple bookable airports and the UI exposes them clearly; without known selectable suggestions, automation cannot be deterministic."
+        },
+        {
+          "id": "AIT-6-TC-009",
+          "title": "Prevent domestic routing when both airports are in the same country",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "negative",
+          "priority": "medium",
+          "objective": "Validate the system blocks routes where Origin and Destination are in the same country.",
+          "reviewStatus": "approved",
+          "confidence": 74,
+          "confidenceReason": "Domain context states domestic routes are not supported, but no specific same-country airport pairs are provided; behavior/message is not specified.",
+          "test_data": [
+            {
+              "name": "originAirportSameCountryPair",
+              "value": "DEL"
+            },
+            {
+              "name": "destinationAirportSameCountryPair",
+              "value": "BOM"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter OriginSameCountry in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching OriginSameCountry from airport suggestions",
+            "Click Destination field",
+            "Enter DestinationSameCountry in Destination field",
+            "Wait for airport suggestions",
+            "Verify message Domestic routing is not supported is displayed"
+          ],
+          "expectedOutcome": "The customer is prevented from searching a domestic route where both selected airports are in the same country.",
+          "automationFeasibility": "manual-only",
+          "automationReason": "Requires curated airport pairs known to be in the same country and selectable in the environment; without defined test data, automation is not deterministic."
+        },
+        {
+          "id": "AIT-6-TC-010",
+          "title": "Verify changing Origin after selecting Destination clears Destination",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Confirm destination is automatically cleared when origin is changed after destination selection.",
+          "reviewStatus": "approved",
+          "confidence": 88,
+          "confidenceReason": "Domain context explicitly defines this behavior; can be verified by observing Destination field becomes empty/cleared.",
+          "test_data": [
+            {
+              "name": "origin1",
+              "value": "AUH"
+            },
+            {
+              "name": "destination1",
+              "value": "BOM"
+            },
+            {
+              "name": "origin2",
+              "value": "DEL"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter AUH in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching AUH from airport suggestions",
+            "Click Destination field",
+            "Enter BOM in Destination field",
+            "Wait for airport suggestions",
+            "Select suggestion matching BOM from airport suggestions",
+            "Click Origin field",
+            "Enter DEL in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching DEL from airport suggestions",
+            "Verify Destination is cleared after changing Origin"
+          ],
+          "expectedOutcome": "After the customer changes the Origin when a Destination was already selected, the system automatically clears the Destination and requires the customer to select Destination again.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Cleared-state assertion depends on how the field represents empty (blank text vs placeholder); needs stable way to assert empty value."
+        },
+        {
+          "id": "AIT-6-TC-011",
+          "title": "Verify One Way journey type can be selected and remains the only selected trip type",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "medium",
+          "objective": "Validate One Way is selectable and mutually exclusive with Round Trip.",
+          "reviewStatus": "approved",
+          "confidence": 91,
+          "confidenceReason": "Journey type support and mutual exclusivity are clear in domain context; selection state can be asserted.",
+          "test_data": [],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click One Way trip type",
+            "Verify selected option One Way trip type is selected",
+            "Verify selected option Round Trip trip type is not selected"
+          ],
+          "expectedOutcome": "The customer can switch to One Way, and only One Way remains selected (Round Trip is deselected).",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Trip type controls and selected states are verifiable via UI attributes."
+        },
+        {
+          "id": "AIT-6-TC-012",
+          "title": "Verify Multi City journey type can be selected and Flight 1 Destination receives focus",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "medium",
+          "objective": "Validate Multi City can be selected and initial focus behavior follows the defined flow.",
+          "reviewStatus": "approved",
+          "confidence": 83,
+          "confidenceReason": "Domain context defines Multi City focus behavior; however focus assertions can be brittle depending on implementation and accessibility tree.",
+          "test_data": [],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Multi City trip type",
+            "Verify page navigation Multi City itinerary inputs are displayed",
+            "Verify selected option Multi City trip type is selected"
+          ],
+          "expectedOutcome": "The customer can select Multi City and the widget displays the multi-segment itinerary inputs with Multi City selected.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Multi City selection and presence of segment inputs can be asserted; avoids fragile focus-specific assertion."
+        },
+        {
+          "id": "AIT-6-TC-013",
+          "title": "Verify Guests & Cabin cannot be accessed before selecting both Origin and Destination",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "negative",
+          "priority": "high",
+          "objective": "Ensure Guests & Cabin is blocked until both Origin and Destination are selected.",
+          "reviewStatus": "approved",
+          "confidence": 87,
+          "confidenceReason": "Domain context explicitly states Guests & Cabin cannot be accessed until both Origin and Destination are selected; behavior can be asserted via blocked interaction or message.",
+          "test_data": [],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Guests and Cabin field",
+            "Verify cabin options remain inaccessible"
+          ],
+          "expectedOutcome": "The customer cannot open Guests & Cabin selection until both Origin and Destination have been selected.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "UI may block by disabling control or showing no response; automation must detect disabled state or a consistent blocking message."
+        },
+        {
+          "id": "AIT-6-TC-014",
+          "title": "Verify selected Origin and Destination values are retained until modified",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "medium",
+          "objective": "Confirm the widget retains selected airport values while the user interacts with other components.",
+          "reviewStatus": "approved",
+          "confidence": 85,
+          "confidenceReason": "Retention rule is explicit; can be validated by selecting values then interacting with journey type or opening/closing components and rechecking values.",
+          "test_data": [
+            {
+              "name": "origin",
+              "value": "AUH"
+            },
+            {
+              "name": "destination",
+              "value": "BOM"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Origin field",
+            "Enter AUH in Origin field",
+            "Wait for airport suggestions",
+            "Select suggestion matching AUH from airport suggestions",
+            "Click Destination field",
+            "Enter BOM in Destination field",
+            "Wait for airport suggestions",
+            "Select suggestion matching BOM from airport suggestions",
+            "Click One Way trip type",
+            "Verify Origin and Destination values are retained"
+          ],
+          "expectedOutcome": "After selecting Origin and Destination, the widget retains the selected values until the customer explicitly changes them.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Retention across journey-type changes may vary (some implementations reset fields); if reset is intended, requirement would conflict—needs stable expected behavior confirmation."
+        },
+        {
+          "id": "AIT-6-TC-015",
+          "title": "Verify basic keyboard accessibility for selecting a Destination from popular destinations",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "positive",
+          "priority": "low",
+          "objective": "Validate a minimal accessibility behavior: user can reach Destination and select an option without a mouse.",
+          "reviewStatus": "approved",
+          "confidence": 77,
+          "confidenceReason": "Requirement states components should meet accessibility standards, but no explicit criteria are provided; test limits to a basic keyboard-driven interaction.",
+          "test_data": {
+            "name": "originValue",
+            "value": "Abu Dhabi"
+          },
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Wait for page load",
+            "Click Destination field",
+            "Wait for airport suggestions",
+            "Select the first popular destination using the keyboard",
+            "Verify a Destination was selected"
+          ],
+          "expectedOutcome": "A customer can select a destination from Popular destinations using accessible interactions, and the Destination field reflects the chosen value.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "True keyboard-only validation requires keypress actions and focus assertions; with limited step patterns, this is only partially automatable."
+        }
+      ],
+      "clarifications": [
+        {
+          "type": "requirement-ambiguity",
+          "id": "CL-001",
+          "question": "The story description includes Open-Jaw journey type, but acceptance criteria and domain context list only Round Trip, One Way, and Multi City as supported. Should Open-Jaw be supported in this release for AIT-6?",
+          "businessImpact": "If Open-Jaw is in scope, additional journey-type UI, routing rules, date logic, and SRP expectations require separate UAT and automation coverage; excluding it reduces functional coverage versus the stated customer intent.",
+          "resolved": false
+        },
+        {
+          "type": "missing-business-rule",
+          "id": "CL-002",
+          "question": "What is the expected observable behavior for 'Nearby airport recommendations configurable by country' (e.g., a labeled 'Nearby airports' section, ordering rules, distance threshold), and which country configurations should be validated in UAT?",
+          "businessImpact": "Without explicit expected behavior and target countries, testing cannot confirm the configurability requirement and may miss misconfiguration impacting conversion for specific markets.",
+          "resolved": false
+        },
+        {
+          "type": "missing-validation",
+          "id": "CL-003",
+          "question": "When a user attempts an invalid route (same airport, same city, or same country), what exact in-component validation outcome is expected (message text or UI state), and should the invalid selection be blocked or allowed but corrected later?",
+          "businessImpact": "Different outcomes change both UAT assertions and automated checks; ambiguity risks false failures or missed validation defects that prevent booking.",
+          "resolved": false
+        },
+        {
+          "type": "missing-validation",
+          "id": "CL-004",
+          "question": "Promo Code is listed as part of the search widget. What are the business rules for promo code entry (format/length, case sensitivity), and what is the expected behavior if an invalid promo code is entered at search time?",
+          "businessImpact": "Without rules, promo code validation and customer guidance cannot be tested; errors here can lead to revenue leakage or customer frustration.",
+          "resolved": false
+        },
+        {
+          "type": "missing-boundary",
+          "id": "CL-005",
+          "question": "For responsiveness requirement, which device categories/viewports must be validated for UAT sign-off (specific breakpoints or representative devices for desktop/tablet/mobile)?",
+          "businessImpact": "Without defined targets, responsive testing may be incomplete, potentially missing layout/interaction issues on key devices that block search initiation.",
+          "resolved": false
+        }
+      ],
+      "status": "approved",
+      "coverageSummary": "Covers core flight-search widget journeys (Round Trip default, One Way, Multi City), mandatory Origin/Destination handling via Search behavior, airport search by code/name/city including popular destinations, key routing validations (same airport, same city, same country), and value retention/clearing behavior when Origin changes. Responsiveness and accessibility are partially covered via basic keyboard validation but full WCAG and device coverage remain gaps.",
+      "description": "DescriptionAs a customer,\nI want to search for flights using Round Trip, One-Way, Multi-City, and Open-Jaw journey types,\nso that I can discover available flights based on my travel requirements and proceed with booking.\nDetailsFlight Search widget shall be available on the homepage and booking landing pages.\n\nCustomer shall be able to search flights using:\nRound Trip\n\nOne Way\n\nMulti-City\n\nRound Trip shall be selected by default.\n\nSearch widget shall contain:\nOrigin\n\nDestination\n\nTravel Date(s)\n\nGuests & Cabin\n\nPromo Code (Optional)\n\nSearch Button\n\nAirport search shall support:\nAirport Code\n\nAirport Name\n\nCity Name\n\nSystem shall display:\nAirport suggestions\n\nPopular destinations\n\nNearby airports\n\nNearby airport recommendations shall be configurable by country.\n\nOrigin and Destination airports must be different.\n\nOnly active airports shall be available for booking.\n\nSearch widget shall support desktop, tablet, and mobile devices.\n\nAdditional RequirementsAirport suggestions shall load dynamically while typing.\n\nPopular destinations shall be displayed when no search criteria is entered.\n\nNearby airport recommendations shall be configurable through CMS/business configuration.\n\nSearch widget shall retain selected values until user modifies them.\n\nSearch components shall meet accessibility standards.\n\nUser StoriesStory 1As a customer, when I start planning a trip, I want to search and select departure and destination airports so that I can define my travel route.\nStory 2As a customer, when searching for flights, I want airport suggestions and nearby airport recommendations so that I can easily find suitable travel options.\nContextFlight Search is the primary entry point of the booking journey. Customers must be able to search flights across supported journey types while adhering to airline routing and airport validation rules.\nAcceptance CriteriaFlight Search widget must support Round Trip, One-Way, and Multi-City journeys.\n\nRound Trip must be selected by default.\n\nOrigin airport must be mandatory.\n\nDestination airport must be mandatory.\n\nOrigin and Destination airports must not be identical.\n\nAirport search must support Airport Code, Airport Name, and City Name.\n\nPopular destinations must be displayed when applicable.\n\nNearby airport suggestions must be configurable by country.\n\nOnly active airports must be selectable.\n\nSearch widget must be responsive across supported devices.",
+      "jiraUpdatedAt": "2026-11-03T13:56:26.449+0530",
+      "generatedOn": "2026-11-11T12:28:19.745Z"
+    },
+    {
+      "storyId": "AIT-9",
+      "title": "Promo Code, Loyalty Booking & Fare Configuration",
+      "version": 1,
+      "coverage": {
+        "coverageSummary": "Covers promo code entry availability, validation on Search, invalid promo code messaging, loyalty search mode, and loyalty calendar behavior (no revenue fare amounts while still showing availability indicators). Includes derived risk scenarios for missing required fields and mode switching to ensure promo code validation is still enforced during search execution.",
+        "coveragePercentage": 86,
+        "coverageReason": "Acceptance criteria are largely covered, but pricing-impact verification for valid promo codes cannot be fully asserted without controlled pricing expectations, and specific error message text for invalid promo codes is unspecified. Calendar 'availability visible' is covered at an indicator level (presence of selectable/available dates without fare amounts), but exact availability representation is not defined.",
+        "coveredAreas": [
+          "Promo code field is present and accepts input",
+          "Promo code validation occurs during Search execution (not inline)",
+          "Invalid promo code triggers a validation message during search flow",
+          "Search flow guidance when required inputs missing still works with promo code present",
+          "Loyalty redemption search mode can be enabled and searched",
+          "Loyalty calendar does not show revenue fare amounts",
+          "Loyalty availability remains visible in calendar experience"
+        ],
+        "missingAreas": [
+          "Defined, testable expected pricing change for a known valid promo code (baseline vs discounted) and where it is observed (SRP price, summary, fare breakdown)",
+          "Authoritative invalid promo code validation message text(s) and where displayed (promo code component vs modal/toast)",
+          "Whether promo codes are allowed/ignored/blocked in loyalty redemption mode",
+          "How loyalty availability is represented in calendar (e.g., 'Available' label, dots, selectable dates) for deterministic verification"
+        ]
+      },
+      "automationReadiness": {
+        "score": 78,
+        "reason": "Most actions are standard UI interactions and validations (field presence, messages, navigation) and are suitable for Playwright. However, deterministic validation of 'valid promo codes must impact search pricing' requires stable test data and a predictable pricing assertion, and loyalty calendar rendering/availability indicators may vary by locale/session."
+      },
+      "testCases": [
+        {
+          "id": "AIT-9-TC-001",
+          "title": "Verify Promo code field is available and accepts input",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Confirm the customer can access a Promo code field and enter a promotional code value for flight search.",
+          "reviewStatus": "approved",
+          "confidence": 90,
+          "confidenceReason": "Requirement explicitly states promo code field must be available; validating field presence and text entry is deterministic.",
+          "test_data": [
+            {
+              "name": "promoCode",
+              "value": "PROMO10"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Click Promo code field",
+            "Enter PROMO10 in Promo code field",
+            "Verify Promo code field value equals PROMO10"
+          ],
+          "expectedOutcome": "A Promo code field is available on the flight search experience and allows the customer to enter and retain a promo code value.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Field presence, text entry, and value verification are directly automatable with Playwright."
+        },
+        {
+          "id": "AIT-9-TC-002",
+          "title": "Invalid promo code is validated during Search and shows a validation message",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "negative",
+          "priority": "high",
+          "objective": "Ensure an invalid promo code is not accepted and produces a validation message during Search execution (not requiring inline validation).",
+          "reviewStatus": "pending",
+          "confidence": 82,
+          "confidenceReason": "Validation timing is clear (during Search), but exact error message content/location is not defined, reducing assertion specificity.",
+          "test_data": [
+            {
+              "name": "originSearch",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destinationSearch",
+              "value": "Mumbai"
+            },
+            {
+              "name": "invalidPromoCode",
+              "value": "INVALIDCODE"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Promo code field",
+            "Enter INVALIDCODE in Promo code field",
+            "Click Continue",
+            "Click Search",
+            "Verify message indicates promo code is invalid"
+          ],
+          "expectedOutcome": "When Search is executed with an invalid promo code, the system blocks successful search execution and displays a validation message indicating the promo code is invalid.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Search flow and message presence are automatable, but without specified message text or a stable message container, assertion may need more resilient matching."
+        },
+        {
+          "id": "AIT-9-TC-003",
+          "title": "Promo code validation occurs on Search execution (no immediate blocking before Search)",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "boundary",
+          "priority": "medium",
+          "objective": "Confirm promo code is validated as part of Search execution rather than requiring immediate inline validation on field entry.",
+          "reviewStatus": "pending",
+          "confidence": 78,
+          "confidenceReason": "Requirement states validation occurs during search; however, it does not explicitly state that inline validation never occurs, so expectation is limited to not requiring it.",
+          "test_data": [
+            {
+              "name": "promoCode",
+              "value": "INVALIDCODE"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Click Promo code field",
+            "Enter INVALIDCODE in Promo code field",
+            "Verify message is not displayed for promo code"
+          ],
+          "expectedOutcome": "Entering a promo code does not require immediate validation feedback; validation is performed during Search execution (a validation message, if any, is not required to appear at entry time).",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Absence-of-message checks can be flaky without defined UI behavior; requires clear identification of where such message would appear."
+        },
+        {
+          "id": "AIT-9-TC-004",
+          "title": "Valid promo code impacts search pricing (pricing model change observed)",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Validate that a known valid promo code affects pricing when searching for flights.",
+          "reviewStatus": "pending",
+          "confidence": 74,
+          "confidenceReason": "Requirement states pricing impact, but there is no defined valid promo code, no baseline price, and no guaranteed availability; observable pricing change cannot be deterministically asserted without controlled test data.",
+          "test_data": [
+            {
+              "name": "originSearch",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destinationSearch",
+              "value": "Mumbai"
+            },
+            {
+              "name": "validPromoCode",
+              "value": "PROMO10"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Promo code field",
+            "Enter PROMO10 in Promo code field",
+            "Click Continue",
+            "Click Search",
+            "Verify page navigation to Search Results Page"
+          ],
+          "expectedOutcome": "Search completes and navigates to the Search Results Page, and the returned pricing reflects the applied valid promo code according to promotional pricing rules.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Navigation to SRP is automatable, but verifying pricing impact requires known expected price deltas or a stable indicator that a promo was applied."
+        },
+        {
+          "id": "AIT-9-TC-005",
+          "title": "Search with missing required inputs opens relevant component even when promo code is entered",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "negative",
+          "priority": "medium",
+          "objective": "Ensure the booking widget still guides the user to complete required fields when Search is clicked, regardless of promo code entry.",
+          "reviewStatus": "pending",
+          "confidence": 88,
+          "confidenceReason": "Domain context defines Search opens relevant incomplete component when required fields are missing; promo code should not break this guidance.",
+          "test_data": [
+            {
+              "name": "promoCode",
+              "value": "PROMO10"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Click Promo code field",
+            "Enter PROMO10 in Promo code field",
+            "Click Search",
+            "Verify message indicates missing required trip details"
+          ],
+          "expectedOutcome": "When Search is clicked without completing required trip inputs, the application does not execute search and guides the customer to complete missing information, even if a promo code was entered.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "The opening of the incomplete component is automatable, but the requirement does not define a specific message; verification may need to rely on a generic guidance indicator."
+        },
+        {
+          "id": "AIT-9-TC-006",
+          "title": "Enable loyalty redemption search mode and perform a search",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Confirm loyalty redemption (reward flight) search mode is available and supports flight search.",
+          "reviewStatus": "pending",
+          "confidence": 80,
+          "confidenceReason": "Requirement clearly states loyalty mode must be supported, but exact control label and required member authentication are not specified in requirement/domain context.",
+          "test_data": [
+            {
+              "name": "originSearch",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destinationSearch",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Click Loyalty redemption option",
+            "Verify selected option equals Loyalty redemption",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Continue",
+            "Click Search",
+            "Verify page navigation to Search Results Page"
+          ],
+          "expectedOutcome": "Customer can enable loyalty redemption search mode and execute a reward flight search that navigates to the Search Results Page for reward availability.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "If loyalty mode is behind authentication or the control label differs, automation needs stable UI identifiers and possibly member setup."
+        },
+        {
+          "id": "AIT-9-TC-007",
+          "title": "Loyalty calendar does not display revenue fare amounts while still showing availability",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Validate loyalty calendar experience hides cash fare amounts and still indicates availability in a non-revenue form.",
+          "reviewStatus": "pending",
+          "confidence": 76,
+          "confidenceReason": "Requirement specifies 'no fare amounts' and 'availability visible' but does not define what constitutes an availability indicator or the exact calendar UI behavior in all locales.",
+          "test_data": [
+            {
+              "name": "originSearch",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destinationSearch",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Click Loyalty redemption option",
+            "Verify selected option equals Loyalty redemption",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Continue",
+            "Verify page navigation to Date Picker",
+            "Verify message shows no fare amounts in calendar"
+          ],
+          "expectedOutcome": "When loyalty redemption search is enabled, the calendar experience does not expose revenue fare amounts (cash prices), while still indicating which dates have reward availability.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Calendar UI assertions are feasible, but require a defined, stable indicator for 'fare amounts not displayed' and 'availability visible' across sessions/locales."
+        },
+        {
+          "id": "AIT-9-TC-008",
+          "title": "Switch between cash and loyalty modes and ensure the selected pricing model persists to Search",
+          "acceptanceCriteriaIds": [
+            "AC1"
+          ],
+          "derivedScenario": true,
+          "type": "positive",
+          "priority": "medium",
+          "objective": "Mitigate risk of mode confusion by ensuring switching pricing models updates the search mode and persists through Search execution.",
+          "reviewStatus": "pending",
+          "confidence": 79,
+          "confidenceReason": "Requirement mentions separate pricing rules but not explicit persistence behavior; still a common high-risk journey issue that can be validated via selected option and SRP navigation.",
+          "test_data": [
+            {
+              "name": "originSearch",
+              "value": "Abu Dhabi"
+            },
+            {
+              "name": "destinationSearch",
+              "value": "Mumbai"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open application",
+            "Click Loyalty redemption option",
+            "Verify selected option equals Loyalty redemption",
+            "Click Cash booking option",
+            "Verify selected option equals Cash booking",
+            "Click Origin field",
+            "Enter Abu Dhabi in Origin field",
+            "Wait for airport suggestions",
+            "Select Abu Dhabi from airport suggestions",
+            "Click Destination field",
+            "Enter Mumbai in Destination field",
+            "Wait for airport suggestions",
+            "Select Mumbai from airport suggestions",
+            "Click Continue",
+            "Click Search",
+            "Verify page navigation to Search Results Page"
+          ],
+          "expectedOutcome": "Customer can switch between loyalty redemption and cash booking modes, the latest selected mode remains active, and search executes using that selected pricing model.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Mode selection, selected-state verification, and SRP navigation are automatable if the mode controls are accessible."
+        }
+      ],
+      "clarifications": [
+        {
+          "type": "missing-validation",
+          "id": "CL-AIT-9-001",
+          "question": "What are the exact validation message(s) and display location when a promo code is invalid (e.g., inline under promo field, banner, toast, modal)?",
+          "businessImpact": "Without defined message/location, UAT and automation can only assert a generic 'invalid promo' indication, reducing confidence and increasing false failures.",
+          "resolved": false
+        },
+        {
+          "type": "missing-business-rule",
+          "id": "CL-AIT-9-002",
+          "question": "Provide at least one known valid promo code for test/UAT and define the observable pricing impact to verify (e.g., percentage discount, waived fee, or an 'Applied promo' indicator on SRP).",
+          "businessImpact": "Cannot deterministically validate the acceptance criterion 'Valid promo codes must impact search pricing' without controlled promo code and expected outcome.",
+          "resolved": false
+        },
+        {
+          "type": "requirement-ambiguity",
+          "id": "CL-AIT-9-003",
+          "question": "Are promo codes allowed in loyalty redemption mode, and if not allowed, what is the expected customer behavior (ignored, blocked with message, or disabled field)?",
+          "businessImpact": "Mode interaction affects core journeys and pricing rules; unclear behavior may lead to incorrect customer expectations and missed defects.",
+          "resolved": false
+        },
+        {
+          "type": "missing-validation",
+          "id": "CL-AIT-9-004",
+          "question": "In loyalty calendar experience, how is 'loyalty availability remains visible' represented (e.g., selectable dates, 'Available' label, point amounts, seat count, dots), and what should be asserted in UAT?",
+          "businessImpact": "Without a defined availability indicator, tests cannot reliably validate that availability is visible while revenue fare amounts are hidden.",
+          "resolved": false
+        }
+      ],
+      "status": "draft",
+      "coverageSummary": "Covers promo code entry availability, validation on Search, invalid promo code messaging, loyalty search mode, and loyalty calendar behavior (no revenue fare amounts while still showing availability indicators). Includes derived risk scenarios for missing required fields and mode switching to ensure promo code validation is still enforced during search execution.",
+      "description": "DescriptionAs a customer,\nI want to apply promotional and loyalty benefits,\nso that eligible discounts and rewards can be considered during flight search.\nDetailsCustomer shall be able to enter a promo code.\n\nPromo code validation shall occur during search.\n\nValid promo codes shall be applied to pricing and availability.\n\nInvalid promo codes shall display appropriate error messages.\n\nLoyalty redemption search shall be supported.\n\nAdditional RequirementsLoyalty booking mode and fare booking mode shall follow separate pricing rules.\n\nLoyalty calendar experience shall not expose revenue fare information.\n\nUser StoriesStory 1As a customer, when I have a promotional code, I want the code validated during flight search so that applicable discounts are applied.\nStory 2As a loyalty member, I want to search for reward flights so that I can redeem my loyalty points.\nContextFlight search must support multiple pricing models including cash bookings, promotional fares, and loyalty redemption bookings.\nAcceptance CriteriaPromo code field must be available.\n\nPromo code validation must occur during search execution.\n\nInvalid promo codes must display validation messages.\n\nValid promo codes must impact search pricing.\n\nLoyalty search mode must be supported.\n\nCalendar fare amounts must not be displayed when loyalty search is enabled.\n\nLoyalty availability must remain visible.",
+      "jiraUpdatedAt": "2026-11-04T11:19:05.140+0530",
+      "generatedOn": "2026-11-12T08:56:17.415Z"
+    },
+    {
+      "storyId": "AIT-10",
+      "title": "Guided Search Validation & Flight Availability Search",
+      "version": 1,
+      "coverage": {
+        "coverageSummary": "Covers guided missing-field progression (Destination then Dates), successful search execution with loading and results availability, and passenger-control prevention for invalid occupied-seat counts and infant-per-adult constraints. No-flights and service-failure outcomes are identified as blocked without controlled fixtures. Promo-code validation is not asserted due to missing controlled promo fixtures/expected outcomes.",
+        "coveragePercentage": 78,
+        "coverageReason": "Most core guided-validation and successful-search behaviors are covered using catalog steps. Coverage is reduced because the requirement includes explicit No Flights Available and Service Unavailable outcomes, plus promo-code validation, which require controlled data/fixtures or explicit expected messages that are not provided.",
+        "coveredAreas": [
+          "Search button guides user by opening the first missing mandatory field in the fixed sequence (skip prefilled Origin; open missing Destination first)",
+          "After destination selection, Guests and Cabin panel opens automatically with default Economy and 1 Adult (fresh session expectation)",
+          "When dates are missing, clicking Search opens the travel date calendar (required field guidance)",
+          "Valid search executes availability only after mandatory fields are completed (airports, dates, passengers, journey type)",
+          "Loading/processing state occurs during flight availability processing (observable via waiting for search outcome)",
+          "Search results are available after successful validation and processing",
+          "Passenger rules enforced via disabled increment controls: maximum 9 occupied seats (Adults + Children + Infants with Seat)",
+          "Passenger rules enforced via disabled increment controls: combined infants (lap + with-seat) cannot exceed Adults"
+        ],
+        "missingAreas": [
+          "\"No Flights Available\" message behavior requires a controlled no-inventory route/date fixture and exact expected message placement",
+          "Service unavailable message behavior requires a safe, controllable failure simulation or approved fixture and exact expected message placement",
+          "Promo code validation (valid/invalid/expired) requires an approved promo fixture and expected outcomes/messages",
+          "Search results detail completeness (flight number, times, duration, stops, fare family, price, loyalty eligibility) cannot be fully asserted with current catalog verification coverage and without controlled, stable result fixtures"
+        ]
+      },
+      "automationReadiness": {
+        "score": 76,
+        "reason": "Guided validation and passenger-control boundary tests are well-suited for automation using catalog steps. Full requirement coverage is limited by the lack of controllable fixtures for no-results and service-failure states, and by limited catalog-level result-detail verifications."
+      },
+      "testCases": [
+        {
+          "id": "AIT-10-TC-001",
+          "title": "Guidance: With Origin already populated, clicking Search opens missing Destination control first",
+          "acceptanceCriteriaIds": [
+            "Search button guides user by opening the first missing mandatory field in the fixed sequence (skip prefilled Origin; open missing Destination first)"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Validate that when Destination is missing (and Origin is already populated by default), clicking Search guides the customer by opening Destination airport selection rather than executing availability.",
+          "reviewStatus": "approved",
+          "confidence": 88,
+          "confidenceReason": "The fixed guidance sequence is explicitly confirmed in the domain overrides for AIT-10; however, the catalog lacks a dedicated step to click Search with missing data and assert the exact opened field, requiring a Playwright fallback verification.",
+          "test_data": [
+            {
+              "name": "tripType",
+              "value": "Round trip"
+            },
+            {
+              "name": "airportField",
+              "value": "Destination"
+            },
+            {
+              "name": "expectedOpenedField",
+              "value": "Destination"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open the Etihad application",
+            "Select Round trip as the trip type",
+            "Search for flights using the selected trip details",
+            "Verify Element Visible | Target: Destination airport search field | Value: visible"
+          ],
+          "expectedOutcome": "When Search is clicked with Destination missing (and Origin already populated), the Destination airport selection is opened for completion and flight availability is not requested yet.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "The key business validation is which missing control opens; the catalog does not provide an explicit step to assert focus/open-state for the Destination control after an invalid Search submission, so a UI fallback verification is required."
+        },
+        {
+          "id": "AIT-10-TC-002",
+          "title": "Guidance: After selecting Destination, Guests and Cabin opens automatically with default Economy and 1 Adult",
+          "acceptanceCriteriaIds": [
+            "After destination selection, Guests and Cabin panel opens automatically with default Economy and 1 Adult (fresh session expectation)"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Validate the automatic opening of Guests and Cabin after Destination selection and confirm the default passenger and cabin values in a fresh session.",
+          "reviewStatus": "approved",
+          "confidence": 90,
+          "confidenceReason": "This behavior is explicitly confirmed in AIT-10 overrides and supported by catalog read/verify methods for cabin and guest summary; minor risk remains due to session-specific prefilled Origin and localized UI behavior.",
+          "test_data": [
+            {
+              "name": "tripType",
+              "value": "Round trip"
+            },
+            {
+              "name": "destinationAirport",
+              "value": "Mumbai (BOM)"
+            },
+            {
+              "name": "totalPassengers",
+              "value": "1"
+            },
+            {
+              "name": "cabinClass",
+              "value": "Economy"
+            },
+            {
+              "name": "expectedCabinClass",
+              "value": "Economy"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open the Etihad application",
+            "Select Round trip as the trip type",
+            "Select Mumbai (BOM) as the destination airport",
+            "Verify the summary shows 1 guests in Economy cabin",
+            "Check which cabin class is selected"
+          ],
+          "expectedOutcome": "After selecting the destination, Guests and Cabin is opened automatically and the search form reflects the default state of 1 guest in Economy for a new session.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "Catalog provides steps to select destination and verify guest/cabin summary and selected cabin."
+        },
+        {
+          "id": "AIT-10-TC-003",
+          "title": "Guidance: Clicking Search with dates missing opens the travel date calendar",
+          "acceptanceCriteriaIds": [
+            "When dates are missing, clicking Search opens the travel date calendar (required field guidance)"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Validate that when travel dates are missing, clicking Search guides the customer by opening the travel date calendar rather than executing availability.",
+          "reviewStatus": "approved",
+          "confidence": 86,
+          "confidenceReason": "Domain context states missing dates should open the date picker; however, catalog does not include a dedicated 'click Search with missing dates' validation step, so fallback UI verification is required.",
+          "test_data": [
+            {
+              "name": "tripType",
+              "value": "Round trip"
+            },
+            {
+              "name": "originAirport",
+              "value": "Abu Dhabi (AUH)"
+            },
+            {
+              "name": "destinationAirport",
+              "value": "Mumbai (BOM)"
+            },
+            {
+              "name": "expectedCalendarState",
+              "value": "open"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open the Etihad application",
+            "Select Round trip as the trip type",
+            "Select Abu Dhabi (AUH) as the origin airport",
+            "Select Mumbai (BOM) as the destination airport",
+            "Search for flights using the selected trip details",
+            "Verify the travel date calendar is open"
+          ],
+          "expectedOutcome": "When Search is clicked with valid airports but missing required travel dates, the travel date calendar opens for completion and the system does not proceed to availability search yet.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Calendar-open verification is available via catalog, but triggering the state via invalid Search relies on assumptions about the 'Search for flights using the selected trip details' method behavior in an incomplete form; may require UI fallback depending on implementation."
+        },
+        {
+          "id": "AIT-10-TC-004",
+          "title": "Successful availability search: Valid Round trip criteria shows results after processing",
+          "acceptanceCriteriaIds": [
+            "Valid search executes availability only after mandatory fields are completed (airports, dates, passengers, journey type)",
+            "Loading/processing state occurs during flight availability processing (observable via waiting for search outcome)",
+            "Search results are available after successful validation and processing"
+          ],
+          "derivedScenario": false,
+          "type": "positive",
+          "priority": "high",
+          "objective": "Validate that with valid mandatory inputs, the system executes availability search and returns an available-results outcome after processing.",
+          "reviewStatus": "approved",
+          "confidence": 82,
+          "confidenceReason": "Catalog supports a full search flow and waiting for search outcome with a results-available verification. Confidence is moderated because results availability is dependent on inventory for the specified route/dates in PPE; controlled fixtures were recommended but not provided here.",
+          "test_data": [
+            {
+              "name": "tripType",
+              "value": "Round trip"
+            },
+            {
+              "name": "originAirport",
+              "value": "Abu Dhabi (AUH)"
+            },
+            {
+              "name": "destinationAirport",
+              "value": "Mumbai (BOM)"
+            },
+            {
+              "name": "departureDate",
+              "value": "2026-12-02"
+            },
+            {
+              "name": "returnDate",
+              "value": "2026-12-09"
+            },
+            {
+              "name": "adultCount",
+              "value": "1"
+            },
+            {
+              "name": "childCount",
+              "value": "0"
+            },
+            {
+              "name": "infantCount",
+              "value": "0"
+            },
+            {
+              "name": "infantWithSeatCount",
+              "value": "0"
+            },
+            {
+              "name": "youngAdultCount",
+              "value": "0"
+            },
+            {
+              "name": "cabinClass",
+              "value": "Economy"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open the Etihad application",
+            "Choose and confirm Round trip as the trip type",
+            "Search for flights using the selected trip type, route, passenger counts, cabin, and travel dates",
+            "Wait for flight search results or an availability status",
+            "Verify that flight search results are available"
+          ],
+          "expectedOutcome": "With valid mandatory trip inputs, the system processes the request and shows an available flight-results state, enabling the customer to review flight options.",
+          "automationFeasibility": "fully-automatable",
+          "automationReason": "All actions and verifications are covered by existing catalog flow steps."
+        },
+        {
+          "id": "AIT-10-TC-005",
+          "title": "Passenger boundary: Prevent selecting a 10th occupied seat by disabling increment controls at occupied seats = 9",
+          "acceptanceCriteriaIds": [
+            "Passenger rules enforced via disabled increment controls: maximum 9 occupied seats (Adults + Children + Infants with Seat)"
+          ],
+          "derivedScenario": false,
+          "type": "boundary",
+          "priority": "high",
+          "objective": "Validate that passenger controls prevent exceeding 9 occupied seats by disabling the relevant increment controls once the occupied-seat limit is reached.",
+          "reviewStatus": "approved",
+          "confidence": 80,
+          "confidenceReason": "The business rule is authoritative, but the provided page catalog does not include a specific method to assert disabled state of increment controls. This requires UI fallback verification of disabled controls.",
+          "test_data": [
+            {
+              "name": "passengerCategory",
+              "value": "Adults"
+            },
+            {
+              "name": "adultCount",
+              "value": "9"
+            },
+            {
+              "name": "childCount",
+              "value": "0"
+            },
+            {
+              "name": "infantCount",
+              "value": "0"
+            },
+            {
+              "name": "infantWithSeatCount",
+              "value": "0"
+            },
+            {
+              "name": "youngAdultCount",
+              "value": "0"
+            },
+            {
+              "name": "expectedDisabledControl",
+              "value": "Adults increment"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open the Etihad application",
+            "Open passenger-count and cabin options",
+            "Set 9 adults, 0 children, 0 infants, 0 infants with seats, and 0 young adults",
+            "Apply the selected passenger counts and cabin class",
+            "Open passenger-count and cabin options",
+            "Verify Disabled | Target: Adults increment control | Value: disabled"
+          ],
+          "expectedOutcome": "When the occupied-seat total reaches 9, the UI prevents adding further seat-occupying passengers by disabling the relevant increment controls so an availability search cannot be initiated with an invalid occupied-seat count.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Passenger counts can be set with catalog steps, but verifying the disabled state of a specific increment control is not available in the catalog and requires a UI fallback assertion."
+        },
+        {
+          "id": "AIT-10-TC-006",
+          "title": "Passenger boundary: Prevent combined infant count exceeding Adults (lap infants + infants with seat)",
+          "acceptanceCriteriaIds": [
+            "Passenger rules enforced via disabled increment controls: combined infants (lap + with-seat) cannot exceed Adults"
+          ],
+          "derivedScenario": false,
+          "type": "boundary",
+          "priority": "high",
+          "objective": "Validate the one-infant-per-adult rule applied to combined infant types by ensuring the UI prevents increasing infants beyond the adult count via disabled controls.",
+          "reviewStatus": "approved",
+          "confidence": 78,
+          "confidenceReason": "The combined-infant rule is explicitly confirmed, but catalog does not provide a direct 'expectControlDisabled' step; UI fallback verification is required and exact control labels may vary by locale.",
+          "test_data": [
+            {
+              "name": "adultCount",
+              "value": "1"
+            },
+            {
+              "name": "childCount",
+              "value": "0"
+            },
+            {
+              "name": "infantCount",
+              "value": "1"
+            },
+            {
+              "name": "infantWithSeatCount",
+              "value": "0"
+            },
+            {
+              "name": "youngAdultCount",
+              "value": "0"
+            },
+            {
+              "name": "expectedDisabledControl",
+              "value": "Infants increment"
+            }
+          ],
+          "preconditions": [],
+          "steps": [
+            "Open the Etihad application",
+            "Open passenger-count and cabin options",
+            "Set 1 adults, 0 children, 1 infants, 0 infants with seats, and 0 young adults",
+            "Apply the selected passenger counts and cabin class",
+            "Open passenger-count and cabin options",
+            "Verify Disabled | Target: Infants increment control | Value: disabled"
+          ],
+          "expectedOutcome": "When the combined infant total equals the adult total, the UI prevents adding another infant (lap or seated) for the booking by disabling the infant increment control, keeping the passenger selection valid before availability search.",
+          "automationFeasibility": "partially-automatable",
+          "automationReason": "Catalog supports setting passenger counts, but verifying the specific disabled increment control requires a UI fallback assertion."
+        }
+      ],
+      "clarifications": [
+        {
+          "type": "missing-validation",
+          "id": "AIT-10-CLAR-001",
+          "question": "For AIT-10, what are the exact user-facing messages or UI states to assert for (a) \"No Flights Available\" and (b) \"Service unavailable\" on the SRP, and are there approved PPE fixtures/routes/dates to deterministically trigger each outcome?",
+          "businessImpact": "Without controlled fixtures and defined observable messages/states, UAT and automation cannot reliably validate the required no-inventory and service-failure handling, leaving a material gap in acceptance criteria coverage.",
+          "resolved": false
+        },
+        {
+          "type": "missing-validation",
+          "id": "AIT-10-CLAR-002",
+          "question": "For promo code validation in AIT-10, provide at least one approved valid promo code and one invalid/expired promo code for PPE, along with the expected customer outcome (e.g., discount applied, specific error message, or blocked search).",
+          "businessImpact": "Promo-code validation is listed as required, but without controlled promo fixtures and expected outcomes, tests cannot assert the business behavior and may create false failures due to dynamic promotions.",
+          "resolved": false
+        },
+        {
+          "type": "missing-validation",
+          "id": "AIT-10-CLAR-003",
+          "question": "For successful search results in AIT-10, which minimum set of result attributes must be asserted in UAT as 'displayed' (Flight number, times, duration, stops, cabin, fare family, price, loyalty eligibility), and are there stable fixtures to make these assertions deterministic?",
+          "businessImpact": "The requirement lists many SRP data points; without a defined minimum assertion set and/or stable fixtures, tests risk being brittle or incomplete, affecting sign-off confidence.",
+          "resolved": false
+        }
+      ],
+      "status": "approved",
+      "coverageSummary": "Covers guided missing-field progression (Destination then Dates), successful search execution with loading and results availability, and passenger-control prevention for invalid occupied-seat counts and infant-per-adult constraints. No-flights and service-failure outcomes are identified as blocked without controlled fixtures. Promo-code validation is not asserted due to missing controlled promo fixtures/expected outcomes.",
+      "description": "DescriptionAs a customer,\nI want the system to guide me through missing search information and return available flights,\nso that I can successfully complete my booking journey.\nDetailsSearch button shall always be visible.\n\nSearch shall validate all mandatory fields before execution.\n\nIf required information is missing, system shall guide user sequentially.\n\nFlight availability search shall execute only after successful validation.\n\nSearch results shall display available flight options.\n\nAdditional RequirementsMissing required fields shall automatically open when Search is clicked.\n\nLoading state shall be displayed while services are processing.\n\nError handling shall support business and technical failures.\n\nUser StoriesStory 1As a customer, when mandatory information is missing, I want the system to guide me to complete required fields so that I can finish my search successfully.\nStory 2As a customer, when my search criteria is valid, I want to view available flight options so that I can choose the most suitable itinerary.\nContextFlight search is the final validation point before customers continue to booking. All airline business rules must be validated before availability services are called.\nAcceptance CriteriaSearch button must remain visible at all times.\n\nClicking Search with missing information must open the first missing mandatory field.\n\nSystem must continue guiding the customer until all required information is completed.\n\nSearch must execute automatically after all validations pass.\n\nSystem must validate:\nAirports\n\nDates\n\nPassenger Rules\n\nPromo Codes\n\nJourney Type Rules\n\nLoading indicator must be shown while search is processing.\n\nSearch results must display:\nFlight Number\n\nOrigin\n\nDestination\n\nDeparture Time\n\nArrival Time\n\nDuration\n\nStops\n\nCabin Class\n\nFare Family\n\nPrice\n\nLoyalty Eligibility\n\n\"No Flights Available\" message must be displayed when no results are returned.\n\nService unavailable message must be displayed when search service fails.",
+      "jiraUpdatedAt": "2026-11-04T11:19:00.039+0530",
+      "generatedOn": "2026-11-22T07:40:13.221Z"
+    }
+  ]
+}

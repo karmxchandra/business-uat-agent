@@ -1,0 +1,162 @@
+{
+  "batchId": "7cccda3c-7f69-4a4d-9101-60af7cf595cc",
+  "storyId": "AIT-6",
+  "status": "completed",
+  "createdAt": "2026-11-23T05:26:53.127Z",
+  "cases": [
+    {
+      "testCaseId": "AIT-6-TC-001",
+      "title": "Verify Round Trip is selected by default on Flight Search widget",
+      "initialStage": "queued",
+      "confidence": 92,
+      "executionIds": [
+        "1aa97304-9259-401b-a1f6-0f7e35bab582"
+      ],
+      "executionId": "1aa97304-9259-401b-a1f6-0f7e35bab582"
+    },
+    {
+      "testCaseId": "AIT-6-TC-002",
+      "title": "Verify airport suggestions load dynamically when typing in Origin using airport code",
+      "initialStage": "queued",
+      "confidence": 86,
+      "executionIds": [
+        "7a0d95d6-5fec-4a70-834c-f2fb3178ce15"
+      ],
+      "executionId": "7a0d95d6-5fec-4a70-834c-f2fb3178ce15"
+    },
+    {
+      "testCaseId": "AIT-6-TC-003",
+      "title": "Verify airport suggestions load dynamically when typing in Destination using airport name",
+      "initialStage": "queued",
+      "confidence": 84,
+      "executionIds": [
+        "4a4158e4-a2b0-4847-9165-9e57964005a8"
+      ],
+      "executionId": "4a4158e4-a2b0-4847-9165-9e57964005a8"
+    },
+    {
+      "testCaseId": "AIT-6-TC-004",
+      "title": "Verify popular destinations are shown when Destination is opened with no typed criteria",
+      "initialStage": "queued",
+      "confidence": 90,
+      "executionIds": [
+        "267ede52-34a9-4cb5-89d6-ebd461d1742a"
+      ],
+      "executionId": "267ede52-34a9-4cb5-89d6-ebd461d1742a"
+    },
+    {
+      "testCaseId": "AIT-6-TC-005",
+      "title": "Verify Search guides customer to complete mandatory fields when Origin is missing",
+      "initialStage": "queued",
+      "confidence": 82,
+      "executionIds": [
+        "f30c7c95-b5b0-4dab-b3a3-1ba63b6f2069"
+      ],
+      "executionId": "f30c7c95-b5b0-4dab-b3a3-1ba63b6f2069"
+    },
+    {
+      "testCaseId": "AIT-6-TC-006",
+      "title": "Verify Search guides customer to complete mandatory fields when Destination is missing",
+      "initialStage": "queued",
+      "confidence": 80,
+      "executionIds": [
+        "85ad0375-31f2-4448-88fc-a2130f99fba6"
+      ],
+      "executionId": "85ad0375-31f2-4448-88fc-a2130f99fba6"
+    },
+    {
+      "testCaseId": "AIT-6-TC-007",
+      "title": "Prevent selecting identical Origin and Destination airports",
+      "initialStage": "queued",
+      "confidence": 76,
+      "executionIds": [
+        "5d555ea1-3527-4b35-ba40-8e6f60ac8679",
+        "b743cbe2-cb15-4d67-a826-ea68ceb3b320"
+      ],
+      "executionId": "b743cbe2-cb15-4d67-a826-ea68ceb3b320"
+    },
+    {
+      "testCaseId": "AIT-6-TC-008",
+      "title": "Prevent selecting Origin and Destination in the same city",
+      "initialStage": "queued",
+      "confidence": 74,
+      "executionIds": [
+        "60957089-84c3-4ddf-b9af-d8da45f5caa4"
+      ],
+      "executionId": "60957089-84c3-4ddf-b9af-d8da45f5caa4"
+    },
+    {
+      "testCaseId": "AIT-6-TC-009",
+      "title": "Prevent domestic routing when both airports are in the same country",
+      "initialStage": "queued",
+      "confidence": 74,
+      "executionIds": [
+        "48676999-a77e-4ecd-b26b-d2208975266c"
+      ],
+      "executionId": "48676999-a77e-4ecd-b26b-d2208975266c"
+    },
+    {
+      "testCaseId": "AIT-6-TC-010",
+      "title": "Verify changing Origin after selecting Destination clears Destination",
+      "initialStage": "queued",
+      "confidence": 88,
+      "executionIds": [
+        "834decb0-5d14-4c11-99cd-6b8d64006a58"
+      ],
+      "executionId": "834decb0-5d14-4c11-99cd-6b8d64006a58"
+    },
+    {
+      "testCaseId": "AIT-6-TC-011",
+      "title": "Verify One Way journey type can be selected and remains the only selected trip type",
+      "initialStage": "queued",
+      "confidence": 91,
+      "executionIds": [
+        "e0232836-1fb3-42f5-94f1-c99561b1f1b4"
+      ],
+      "executionId": "e0232836-1fb3-42f5-94f1-c99561b1f1b4"
+    },
+    {
+      "testCaseId": "AIT-6-TC-012",
+      "title": "Verify Multi City journey type can be selected and Flight 1 Destination receives focus",
+      "initialStage": "queued",
+      "confidence": 83,
+      "executionIds": [
+        "8e5624c2-3309-4566-b90c-5167675c8922"
+      ],
+      "executionId": "8e5624c2-3309-4566-b90c-5167675c8922"
+    },
+    {
+      "testCaseId": "AIT-6-TC-013",
+      "title": "Verify Guests & Cabin cannot be accessed before selecting both Origin and Destination",
+      "initialStage": "queued",
+      "confidence": 87,
+      "executionIds": [
+        "0812ab58-4596-4194-b5e7-af78c9c3167d"
+      ],
+      "executionId": "0812ab58-4596-4194-b5e7-af78c9c3167d"
+    },
+    {
+      "testCaseId": "AIT-6-TC-014",
+      "title": "Verify selected Origin and Destination values are retained until modified",
+      "initialStage": "queued",
+      "confidence": 85,
+      "executionIds": [
+        "9eec157f-01fa-4baf-9975-715d524264ed"
+      ],
+      "executionId": "9eec157f-01fa-4baf-9975-715d524264ed"
+    },
+    {
+      "testCaseId": "AIT-6-TC-015",
+      "title": "Verify basic keyboard accessibility for selecting a Destination from popular destinations",
+      "initialStage": "queued",
+      "confidence": 77,
+      "executionIds": [
+        "6c383bee-8b44-42bc-b5d4-d54c8a93d75d",
+        "bf987057-4ba9-424d-bd8d-0bf81219b976"
+      ],
+      "executionId": "bf987057-4ba9-424d-bd8d-0bf81219b976"
+    }
+  ],
+  "startedAt": "2026-11-23T05:26:53.178Z",
+  "finishedAt": "2026-11-23T05:36:25.484Z"
+}

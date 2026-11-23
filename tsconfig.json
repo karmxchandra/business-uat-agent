@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+
+    "paths": {
+      "@pages/*": [
+        "./playwright-test/src/pages/*"
+      ],
+      "@fixtures/*": [
+        "./playwright-test/src/fixtures/*"
+      ],
+      "@data/*": [
+        "./playwright-test/src/data/*"
+      ],
+      "@utils/*": [
+        "./playwright-test/src/utils/*"
+      ],
+      "@ai/*": [
+        "./packages/ai/*"
+      ],
+      "@domain/*": [
+        "./packages/domain/*"
+      ],
+      "@schemas/*": [
+        "./packages/schemas/*"
+      ],
+      "@shared/*": [
+        "./packages/shared/*"
+      ]
+    }
+  },
+
+  "include": [
+    "packages/**/*.ts",
+    "apps/**/*.ts",
+  ],
+
+  "exclude": [
+    "node_modules",
+    "playwright-report",
+    "test-results"
+  ]
+}

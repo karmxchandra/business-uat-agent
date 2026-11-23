@@ -1,0 +1,55 @@
+{
+  "stories": {
+    "AIT-6": {
+      "feedbackHistory": [
+        {
+          "version": 1,
+          "answers": {
+            "CLAR-001": "then Airport Should not visible in Destination Airport Selection Suggestion",
+            "CLAR-002": "Geo Location, And Input City Country",
+            "CLAR-003": "No",
+            "CLAR-004": "FLight Listed And Flight detaisl vcisible ",
+            "CLAR-005": "Opew-jaw Was handled in Multicity"
+          },
+          "additionalFeedback": "",
+          "createdOn": "2026-11-11T07:47:43.261Z"
+        },
+        {
+          "version": 2,
+          "answers": {
+            "CLAR-003": "Ignore this, As Not Required"
+          },
+          "additionalFeedback": "",
+          "createdOn": "2026-11-11T07:49:53.213Z"
+        }
+      ]
+    },
+    "AIT-8": {
+      "feedbackHistory": [
+        {
+          "version": 3,
+          "answers": {
+            "CL-001": "Rules and limit are handles thorugh Increament/decrement enable disable , UI not allow to violet passenger rules, ",
+            "CL-002": "yes"
+          },
+          "additionalFeedback": "",
+          "createdOn": "2026-11-11T11:22:01.426Z"
+        }
+      ]
+    },
+    "AIT-5": {
+      "feedbackHistory": [
+        {
+          "version": 1,
+          "answers": {
+            "CLAR-001": "when user opened lounge details and then attempted to proceed",
+            "CLAR-003": "same way as booking flow, including connecting legs",
+            "CLAR-004": " discount percentage be shown only on the Lounge tile, "
+          },
+          "additionalFeedback": "On flight Search page, Bsuniess cabin ke Value Fare card me Lounge Dikhan chahiye, Purchaseble hai, \naur COmfort Deluxe ke case me Complimentry hogi,  Aur in Fare ke Sath Extra page pe tiles dikhengi already Added o r need to add for some sectors So generate test for these 2 fares also,  Bsuness Comfort, And Business Deluxe ",
+          "createdOn": "2026-11-21T19:07:31.431Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "sprintId": 37,
+  "stories": {
+    "AIT-8": {
+      "key": "AIT-8",
+      "id": "10043",
+      "summary": "Passenger Management & Cabin Selection",
+      "updated": "2026-11-03T13:56:25.738+0530",
+      "requirement": {
+        "storyId": "AIT-8",
+        "title": "Passenger Management & Cabin Selection",
+        "description": "DescriptionAs a customer,\nI want to configure passengers and cabin preferences,\nso that pricing and availability can be calculated correctly.\nDetailsPassenger categories shall include:\nAdult (12+ Years)\n\nChild (2-11 Years)\n\nInfant (Below 2 Years)\n\nInfant With Seat (Below 2 Years)\n\nCustomer shall be able to increase or decrease passenger counts.\n\nPassenger summary shall update dynamically.\n\nCustomer shall be able to select:\nEconomy\n\nBusiness\n\nFirst\n\nAdditional RequirementsEconomy shall be selected by default.\n\nOnly one cabin class can be selected at a time.\n\nPassenger validations shall be evaluated before search execution.\n\nUser StoryAs a customer, when booking flights, I want to configure passengers and cabin preferences so that search results accurately reflect my travel requirements.\nContextPassenger configuration directly impacts fare calculation, availability, taxes, and airline operational rules.\nAcceptance CriteriaMinimum one Adult passenger must be present.\n\nMaximum occupied seats allowed per booking shall be 9.\n\nOccupied seats shall include:\nAdults\n\nChildren\n\nInfants With Seat\n\nInfant count must not exceed Adult count.\n\nOne Adult can accompany only one Infant.\n\nSearch must not proceed if:\nAdult count is zero.\n\nInfant count exceeds Adult count.\n\nTotal occupied seats exceed nine.\n\nCustomer must be able to select Economy, Business, or First cabin.\n\nEconomy must be selected by default.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Minimum one Adult passenger must be present. Maximum occupied seats allowed per booking shall be"
+          },
+          {
+            "id": "AC2",
+            "description": "Occupied seats shall include: Adults Children Infants With Seat Infant count must not exceed Adult count. One Adult can accompany only one Infant. Search must not proceed if: Adult count is zero. Infant count exceeds Adult count. Total occupied seats exceed nine. Customer must be able to select Economy, Business, or First cabin. Economy must be selected by default."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:55.987Z",
+      "lastSyncedAt": "2026-11-10T08:59:55.987Z",
+      "isNew": true,
+      "inSprint": true
+    },
+    "AIT-10": {
+      "key": "AIT-10",
+      "id": "10045",
+      "summary": "Guided Search Validation & Flight Availability Search",
+      "updated": "2026-11-04T11:19:00.039+0530",
+      "requirement": {
+        "storyId": "AIT-10",
+        "title": "Guided Search Validation & Flight Availability Search",
+        "description": "DescriptionAs a customer,\nI want the system to guide me through missing search information and return available flights,\nso that I can successfully complete my booking journey.\nDetailsSearch button shall always be visible.\n\nSearch shall validate all mandatory fields before execution.\n\nIf required information is missing, system shall guide user sequentially.\n\nFlight availability search shall execute only after successful validation.\n\nSearch results shall display available flight options.\n\nAdditional RequirementsMissing required fields shall automatically open when Search is clicked.\n\nLoading state shall be displayed while services are processing.\n\nError handling shall support business and technical failures.\n\nUser StoriesStory 1As a customer, when mandatory information is missing, I want the system to guide me to complete required fields so that I can finish my search successfully.\nStory 2As a customer, when my search criteria is valid, I want to view available flight options so that I can choose the most suitable itinerary.\nContextFlight search is the final validation point before customers continue to booking. All airline business rules must be validated before availability services are called.\nAcceptance CriteriaSearch button must remain visible at all times.\n\nClicking Search with missing information must open the first missing mandatory field.\n\nSystem must continue guiding the customer until all required information is completed.\n\nSearch must execute automatically after all validations pass.\n\nSystem must validate:\nAirports\n\nDates\n\nPassenger Rules\n\nPromo Codes\n\nJourney Type Rules\n\nLoading indicator must be shown while search is processing.\n\nSearch results must display:\nFlight Number\n\nOrigin\n\nDestination\n\nDeparture Time\n\nArrival Time\n\nDuration\n\nStops\n\nCabin Class\n\nFare Family\n\nPrice\n\nLoyalty Eligibility\n\n\"No Flights Available\" message must be displayed when no results are returned.\n\nService unavailable message must be displayed when search service fails.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Search button must remain visible at all times. Clicking Search with missing information must open the first missing mandatory field. System must continue guiding the customer until all required information is completed. Search must execute automatically after all validations pass. System must validate: Airports Dates Passenger Rules Promo Codes Journey Type Rules Loading indicator must be shown while search is processing. Search results must display: Flight Number Origin Destination Departure Time Arrival Time Duration Stops Cabin Class Fare Family Price Loyalty Eligibility \"No Flights Available\" message must be displayed when no results are returned. Service unavailable message must be displayed when search service fails."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:55.987Z",
+      "lastSyncedAt": "2026-11-10T08:59:55.987Z",
+      "isNew": true,
+      "inSprint": true
+    },
+    "AIT-6": {
+      "key": "AIT-6",
+      "id": "10041",
+      "summary": "Flight Search & Journey Planning",
+      "updated": "2026-11-03T13:56:26.449+0530",
+      "requirement": {
+        "storyId": "AIT-6",
+        "title": "Flight Search & Journey Planning",
+        "description": "DescriptionAs a customer,\nI want to search for flights using Round Trip, One-Way, Multi-City, and Open-Jaw journey types,\nso that I can discover available flights based on my travel requirements and proceed with booking.\nDetailsFlight Search widget shall be available on the homepage and booking landing pages.\n\nCustomer shall be able to search flights using:\nRound Trip\n\nOne Way\n\nMulti-City\n\nRound Trip shall be selected by default.\n\nSearch widget shall contain:\nOrigin\n\nDestination\n\nTravel Date(s)\n\nGuests & Cabin\n\nPromo Code (Optional)\n\nSearch Button\n\nAirport search shall support:\nAirport Code\n\nAirport Name\n\nCity Name\n\nSystem shall display:\nAirport suggestions\n\nPopular destinations\n\nNearby airports\n\nNearby airport recommendations shall be configurable by country.\n\nOrigin and Destination airports must be different.\n\nOnly active airports shall be available for booking.\n\nSearch widget shall support desktop, tablet, and mobile devices.\n\nAdditional RequirementsAirport suggestions shall load dynamically while typing.\n\nPopular destinations shall be displayed when no search criteria is entered.\n\nNearby airport recommendations shall be configurable through CMS/business configuration.\n\nSearch widget shall retain selected values until user modifies them.\n\nSearch components shall meet accessibility standards.\n\nUser StoriesStory 1As a customer, when I start planning a trip, I want to search and select departure and destination airports so that I can define my travel route.\nStory 2As a customer, when searching for flights, I want airport suggestions and nearby airport recommendations so that I can easily find suitable travel options.\nContextFlight Search is the primary entry point of the booking journey. Customers must be able to search flights across supported journey types while adhering to airline routing and airport validation rules.\nAcceptance CriteriaFlight Search widget must support Round Trip, One-Way, and Multi-City journeys.\n\nRound Trip must be selected by default.\n\nOrigin airport must be mandatory.\n\nDestination airport must be mandatory.\n\nOrigin and Destination airports must not be identical.\n\nAirport search must support Airport Code, Airport Name, and City Name.\n\nPopular destinations must be displayed when applicable.\n\nNearby airport suggestions must be configurable by country.\n\nOnly active airports must be selectable.\n\nSearch widget must be responsive across supported devices.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Flight Search widget must support Round Trip, One-Way, and Multi-City journeys. Round Trip must be selected by default. Origin airport must be mandatory. Destination airport must be mandatory. Origin and Destination airports must not be identical. Airport search must support Airport Code, Airport Name, and City Name. Popular destinations must be displayed when applicable. Nearby airport suggestions must be configurable by country. Only active airports must be selectable. Search widget must be responsive across supported devices."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:55.987Z",
+      "lastSyncedAt": "2026-11-10T08:59:55.987Z",
+      "isNew": true,
+      "inSprint": true
+    },
+    "AIT-9": {
+      "key": "AIT-9",
+      "id": "10044",
+      "summary": "Promo Code, Loyalty Booking & Fare Configuration",
+      "updated": "2026-11-04T11:19:05.140+0530",
+      "requirement": {
+        "storyId": "AIT-9",
+        "title": "Promo Code, Loyalty Booking & Fare Configuration",
+        "description": "DescriptionAs a customer,\nI want to apply promotional and loyalty benefits,\nso that eligible discounts and rewards can be considered during flight search.\nDetailsCustomer shall be able to enter a promo code.\n\nPromo code validation shall occur during search.\n\nValid promo codes shall be applied to pricing and availability.\n\nInvalid promo codes shall display appropriate error messages.\n\nLoyalty redemption search shall be supported.\n\nAdditional RequirementsLoyalty booking mode and fare booking mode shall follow separate pricing rules.\n\nLoyalty calendar experience shall not expose revenue fare information.\n\nUser StoriesStory 1As a customer, when I have a promotional code, I want the code validated during flight search so that applicable discounts are applied.\nStory 2As a loyalty member, I want to search for reward flights so that I can redeem my loyalty points.\nContextFlight search must support multiple pricing models including cash bookings, promotional fares, and loyalty redemption bookings.\nAcceptance CriteriaPromo code field must be available.\n\nPromo code validation must occur during search execution.\n\nInvalid promo codes must display validation messages.\n\nValid promo codes must impact search pricing.\n\nLoyalty search mode must be supported.\n\nCalendar fare amounts must not be displayed when loyalty search is enabled.\n\nLoyalty availability must remain visible.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Promo code field must be available. Promo code validation must occur during search execution. Invalid promo codes must display validation messages. Valid promo codes must impact search pricing. Loyalty search mode must be supported. Calendar fare amounts must not be displayed when loyalty search is enabled. Loyalty availability must remain visible."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:55.987Z",
+      "lastSyncedAt": "2026-11-10T08:59:55.987Z",
+      "isNew": true,
+      "inSprint": true
+    },
+    "AIT-7": {
+      "key": "AIT-7",
+      "id": "10042",
+      "summary": "Travel Dates, Flexible Search & Multi-City Configuration",
+      "updated": "2026-11-04T11:19:08.688+0530",
+      "requirement": {
+        "storyId": "AIT-7",
+        "title": "Travel Dates, Flexible Search & Multi-City Configuration",
+        "description": "DescriptionAs a customer,\nI want to configure travel dates and journey segments,\nso that the system can return accurate flight availability for my itinerary.\nDetailsCustomer shall be able to select:\nDeparture Date\n\nReturn Date\n\nFlexible Date Search\n\nCalendar shall display multiple months simultaneously.\n\nPast dates shall remain disabled.\n\nSystem shall support:\nRound Trip\n\nOne Way\n\nMulti-City\n\nOpen-Jaw itineraries\n\nMulti-City bookings shall support up to 6 flight segments.\n\nEach Multi-City segment shall contain:\nOrigin\n\nDestination\n\nTravel Date\n\nOpen-Jaw itineraries shall be allowed.\n\nAdditional RequirementsCalendar shall support forward month navigation.\n\nSelected dates shall be highlighted.\n\nFlexible date search shall return nearby travel options when available.\n\nMulti-City dates shall follow chronological sequence.\n\nUser StoriesStory 1As a customer, while planning travel, I want to select departure and return dates so that I can search available flights for my journey.\nStory 2As a customer, when planning complex travel, I want to create multi-city and open-jaw itineraries so that I can fly across multiple destinations in one booking.\nContextCustomers frequently travel beyond simple round-trip journeys. The booking experience must support flexible routing and multiple destinations while enforcing airline booking rules.\nAcceptance CriteriaPast dates must remain disabled.\n\nRound Trip must require Departure and Return Dates.\n\nReturn Date must be later than Departure Date.\n\nOne-Way search must require only Departure Date.\n\nMulti-City search must support a maximum of 6 flight segments.\n\nOpen-Jaw itineraries must be supported.\n\nMulti-City segment dates must remain chronological.\n\nFlexible Date Search functionality must be supported.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Past dates must remain disabled. Round Trip must require Departure and Return Dates. Return Date must be later than Departure Date. One-Way search must require only Departure Date. Multi-City search must support a maximum of 6 flight segments. Open-Jaw itineraries must be supported. Multi-City segment dates must remain chronological. Flexible Date Search functionality must be supported."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:55.987Z",
+      "lastSyncedAt": "2026-11-10T08:59:55.987Z",
+      "isNew": true,
+      "inSprint": true
+    }
+  }
+}

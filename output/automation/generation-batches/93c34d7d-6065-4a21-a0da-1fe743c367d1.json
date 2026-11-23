@@ -1,0 +1,70 @@
+{
+  "batchId": "93c34d7d-6065-4a21-a0da-1fe743c367d1",
+  "storyId": "AIT-10",
+  "status": "completed",
+  "createdAt": "2026-11-22T07:42:21.869Z",
+  "cases": [
+    {
+      "testCaseId": "AIT-10-TC-001",
+      "title": "Guidance: With Origin already populated, clicking Search opens missing Destination control first",
+      "initialStage": "queued",
+      "confidence": 88,
+      "executionIds": [
+        "a77827ac-6dfc-42e9-b6b1-a37aa2ce3709"
+      ],
+      "executionId": "a77827ac-6dfc-42e9-b6b1-a37aa2ce3709"
+    },
+    {
+      "testCaseId": "AIT-10-TC-002",
+      "title": "Guidance: After selecting Destination, Guests and Cabin opens automatically with default Economy and 1 Adult",
+      "initialStage": "queued",
+      "confidence": 90,
+      "executionIds": [
+        "4aad743d-69c3-4fb9-93b5-165b4e870d1a"
+      ],
+      "executionId": "4aad743d-69c3-4fb9-93b5-165b4e870d1a"
+    },
+    {
+      "testCaseId": "AIT-10-TC-003",
+      "title": "Guidance: Clicking Search with dates missing opens the travel date calendar",
+      "initialStage": "queued",
+      "confidence": 86,
+      "executionIds": [
+        "c72f2ce5-bf89-4ea4-9aab-55e4db957bfd"
+      ],
+      "executionId": "c72f2ce5-bf89-4ea4-9aab-55e4db957bfd"
+    },
+    {
+      "testCaseId": "AIT-10-TC-004",
+      "title": "Successful availability search: Valid Round trip criteria shows results after processing",
+      "initialStage": "queued",
+      "confidence": 82,
+      "executionIds": [
+        "0930dec5-a13b-4268-a2ca-b9dcb7907971"
+      ],
+      "executionId": "0930dec5-a13b-4268-a2ca-b9dcb7907971"
+    },
+    {
+      "testCaseId": "AIT-10-TC-005",
+      "title": "Passenger boundary: Prevent selecting a 10th occupied seat by disabling increment controls at occupied seats = 9",
+      "initialStage": "queued",
+      "confidence": 80,
+      "executionIds": [
+        "424d0721-d2e7-44a0-890a-5f94f8890813"
+      ],
+      "executionId": "424d0721-d2e7-44a0-890a-5f94f8890813"
+    },
+    {
+      "testCaseId": "AIT-10-TC-006",
+      "title": "Passenger boundary: Prevent combined infant count exceeding Adults (lap infants + infants with seat)",
+      "initialStage": "queued",
+      "confidence": 78,
+      "executionIds": [
+        "8f1d3f9b-38d6-4e5e-a253-5bb0c430353c"
+      ],
+      "executionId": "8f1d3f9b-38d6-4e5e-a253-5bb0c430353c"
+    }
+  ],
+  "startedAt": "2026-11-22T07:42:21.891Z",
+  "finishedAt": "2026-11-22T07:44:03.469Z"
+}

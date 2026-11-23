@@ -1,0 +1,51 @@
+{
+  "sprintId": 70,
+  "stories": {
+    "AIT-8": {
+      "key": "AIT-8",
+      "id": "10043",
+      "summary": "Passenger Management & Cabin Selection",
+      "updated": "2026-11-10T14:53:35.714+0530",
+      "requirement": {
+        "storyId": "AIT-8",
+        "title": "Passenger Management & Cabin Selection",
+        "description": "DescriptionAs a customer,\nI want to configure passengers and cabin preferences,\nso that pricing and availability can be calculated correctly.\nDetailsPassenger categories shall include:\nAdult (12+ Years)\n\nChild (2-11 Years)\n\nInfant (Below 2 Years)\n\nInfant With Seat (Below 2 Years)\n\nCustomer shall be able to increase or decrease passenger counts.\n\nPassenger summary shall update dynamically.\n\nCustomer shall be able to select:\nEconomy\n\nBusiness\n\nFirst\n\nAdditional RequirementsEconomy shall be selected by default.\n\nOnly one cabin class can be selected at a time.\n\nPassenger validations shall be evaluated before search execution.\n\nUser StoryAs a customer, when booking flights, I want to configure passengers and cabin preferences so that search results accurately reflect my travel requirements.\nContextPassenger configuration directly impacts fare calculation, availability, taxes, and airline operational rules.\nAcceptance CriteriaMinimum one Adult passenger must be present.\n\nMaximum occupied seats allowed per booking shall be 9.\n\nOccupied seats shall include:\nAdults\n\nChildren\n\nInfants With Seat\n\nInfant count must not exceed Adult count.\n\nOne Adult can accompany only one Infant.\n\nSearch must not proceed if:\nAdult count is zero.\n\nInfant count exceeds Adult count.\n\nTotal occupied seats exceed nine.\n\nCustomer must be able to select Economy, Business, or First cabin.\n\nEconomy must be selected by default.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Minimum one Adult passenger must be present. Maximum occupied seats allowed per booking shall be"
+          },
+          {
+            "id": "AC2",
+            "description": "Occupied seats shall include: Adults Children Infants With Seat Infant count must not exceed Adult count. One Adult can accompany only one Infant. Search must not proceed if: Adult count is zero. Infant count exceeds Adult count. Total occupied seats exceed nine. Customer must be able to select Economy, Business, or First cabin. Economy must be selected by default."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-09T11:02:43.805Z",
+      "lastSyncedAt": "2026-11-23T05:26:45.582Z",
+      "isNew": false,
+      "inSprint": true
+    },
+    "AIT-6": {
+      "key": "AIT-6",
+      "id": "10041",
+      "summary": "Flight Search & Journey Planning",
+      "updated": "2026-11-03T13:56:26.449+0530",
+      "requirement": {
+        "storyId": "AIT-6",
+        "title": "Flight Search & Journey Planning",
+        "description": "DescriptionAs a customer,\nI want to search for flights using Round Trip, One-Way, Multi-City, and Open-Jaw journey types,\nso that I can discover available flights based on my travel requirements and proceed with booking.\nDetailsFlight Search widget shall be available on the homepage and booking landing pages.\n\nCustomer shall be able to search flights using:\nRound Trip\n\nOne Way\n\nMulti-City\n\nRound Trip shall be selected by default.\n\nSearch widget shall contain:\nOrigin\n\nDestination\n\nTravel Date(s)\n\nGuests & Cabin\n\nPromo Code (Optional)\n\nSearch Button\n\nAirport search shall support:\nAirport Code\n\nAirport Name\n\nCity Name\n\nSystem shall display:\nAirport suggestions\n\nPopular destinations\n\nNearby airports\n\nNearby airport recommendations shall be configurable by country.\n\nOrigin and Destination airports must be different.\n\nOnly active airports shall be available for booking.\n\nSearch widget shall support desktop, tablet, and mobile devices.\n\nAdditional RequirementsAirport suggestions shall load dynamically while typing.\n\nPopular destinations shall be displayed when no search criteria is entered.\n\nNearby airport recommendations shall be configurable through CMS/business configuration.\n\nSearch widget shall retain selected values until user modifies them.\n\nSearch components shall meet accessibility standards.\n\nUser StoriesStory 1As a customer, when I start planning a trip, I want to search and select departure and destination airports so that I can define my travel route.\nStory 2As a customer, when searching for flights, I want airport suggestions and nearby airport recommendations so that I can easily find suitable travel options.\nContextFlight Search is the primary entry point of the booking journey. Customers must be able to search flights across supported journey types while adhering to airline routing and airport validation rules.\nAcceptance CriteriaFlight Search widget must support Round Trip, One-Way, and Multi-City journeys.\n\nRound Trip must be selected by default.\n\nOrigin airport must be mandatory.\n\nDestination airport must be mandatory.\n\nOrigin and Destination airports must not be identical.\n\nAirport search must support Airport Code, Airport Name, and City Name.\n\nPopular destinations must be displayed when applicable.\n\nNearby airport suggestions must be configurable by country.\n\nOnly active airports must be selectable.\n\nSearch widget must be responsive across supported devices.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Flight Search widget must support Round Trip, One-Way, and Multi-City journeys. Round Trip must be selected by default. Origin airport must be mandatory. Destination airport must be mandatory. Origin and Destination airports must not be identical. Airport search must support Airport Code, Airport Name, and City Name. Popular destinations must be displayed when applicable. Nearby airport suggestions must be configurable by country. Only active airports must be selectable. Search widget must be responsive across supported devices."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-09T11:02:43.805Z",
+      "lastSyncedAt": "2026-11-23T05:26:45.582Z",
+      "isNew": false,
+      "inSprint": true
+    }
+  }
+}

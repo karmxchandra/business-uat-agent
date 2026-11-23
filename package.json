@@ -1,0 +1,52 @@
+{
+  "name": "business-uat-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.5",
+    "express": "^5.3.0",
+    "mammoth": "^1.13.0",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "tesseract.js": "^7.0.0",
+    "xlsx": "^0.18.5",
+    "zod": "^4.6.5"
+  },
+  "scripts": {
+    "test": "npm --prefix playwright-test run test",
+    "test:web": "npm --prefix playwright-test run test",
+    "test:headed": "npm --prefix playwright-test run test:headed",
+    "test:debug": "npm --prefix playwright-test run test:debug",
+    "test:ui": "npm --prefix playwright-test run test:ui",
+    "test:chromium": "npm --prefix playwright-test run test:chromium",
+    "test:generated": "npm --prefix playwright-test run test:generated",
+    "report": "npm --prefix playwright-test run report",
+    "typecheck": "tsc --noEmit",
+    "orchestrator": "tsx packages/orchestration/src/cli.ts",
+    "ai:connection": "tsx packages/ai/tests/connection.ts",
+    "ai:orchestrate": "tsx packages/ai/tests/orchestration.ts",
+    "jira:test": "tsx packages/integrations/jira/test-jira.ts",
+    "web": "cd apps/web && npm run dev",
+    "api": "npx tsx apps/api/src/server.ts",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:api": "npx tsx apps/api/src/server.ts"
+  }
+}

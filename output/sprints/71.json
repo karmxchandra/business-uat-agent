@@ -1,0 +1,210 @@
+{
+  "sprintId": 71,
+  "stories": {
+    "AIT-9": {
+      "key": "AIT-9",
+      "id": "10044",
+      "summary": "Promo Code, Loyalty Booking & Fare Configuration",
+      "updated": "2026-11-04T11:19:05.140+0530",
+      "requirement": {
+        "storyId": "AIT-9",
+        "title": "Promo Code, Loyalty Booking & Fare Configuration",
+        "description": "DescriptionAs a customer,\nI want to apply promotional and loyalty benefits,\nso that eligible discounts and rewards can be considered during flight search.\nDetailsCustomer shall be able to enter a promo code.\n\nPromo code validation shall occur during search.\n\nValid promo codes shall be applied to pricing and availability.\n\nInvalid promo codes shall display appropriate error messages.\n\nLoyalty redemption search shall be supported.\n\nAdditional RequirementsLoyalty booking mode and fare booking mode shall follow separate pricing rules.\n\nLoyalty calendar experience shall not expose revenue fare information.\n\nUser StoriesStory 1As a customer, when I have a promotional code, I want the code validated during flight search so that applicable discounts are applied.\nStory 2As a loyalty member, I want to search for reward flights so that I can redeem my loyalty points.\nContextFlight search must support multiple pricing models including cash bookings, promotional fares, and loyalty redemption bookings.\nAcceptance CriteriaPromo code field must be available.\n\nPromo code validation must occur during search execution.\n\nInvalid promo codes must display validation messages.\n\nValid promo codes must impact search pricing.\n\nLoyalty search mode must be supported.\n\nCalendar fare amounts must not be displayed when loyalty search is enabled.\n\nLoyalty availability must remain visible.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Promo code field must be available. Promo code validation must occur during search execution. Invalid promo codes must display validation messages. Valid promo codes must impact search pricing. Loyalty search mode must be supported. Calendar fare amounts must not be displayed when loyalty search is enabled. Loyalty availability must remain visible."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-12T10:15:46.596Z",
+      "isNew": false,
+      "inSprint": false
+    },
+    "AIT-7": {
+      "key": "AIT-7",
+      "id": "10042",
+      "summary": "Travel Dates, Flexible Search & Multi-City Configuration",
+      "updated": "2026-11-04T11:19:08.688+0530",
+      "requirement": {
+        "storyId": "AIT-7",
+        "title": "Travel Dates, Flexible Search & Multi-City Configuration",
+        "description": "DescriptionAs a customer,\nI want to configure travel dates and journey segments,\nso that the system can return accurate flight availability for my itinerary.\nDetailsCustomer shall be able to select:\nDeparture Date\n\nReturn Date\n\nFlexible Date Search\n\nCalendar shall display multiple months simultaneously.\n\nPast dates shall remain disabled.\n\nSystem shall support:\nRound Trip\n\nOne Way\n\nMulti-City\n\nOpen-Jaw itineraries\n\nMulti-City bookings shall support up to 6 flight segments.\n\nEach Multi-City segment shall contain:\nOrigin\n\nDestination\n\nTravel Date\n\nOpen-Jaw itineraries shall be allowed.\n\nAdditional RequirementsCalendar shall support forward month navigation.\n\nSelected dates shall be highlighted.\n\nFlexible date search shall return nearby travel options when available.\n\nMulti-City dates shall follow chronological sequence.\n\nUser StoriesStory 1As a customer, while planning travel, I want to select departure and return dates so that I can search available flights for my journey.\nStory 2As a customer, when planning complex travel, I want to create multi-city and open-jaw itineraries so that I can fly across multiple destinations in one booking.\nContextCustomers frequently travel beyond simple round-trip journeys. The booking experience must support flexible routing and multiple destinations while enforcing airline booking rules.\nAcceptance CriteriaPast dates must remain disabled.\n\nRound Trip must require Departure and Return Dates.\n\nReturn Date must be later than Departure Date.\n\nOne-Way search must require only Departure Date.\n\nMulti-City search must support a maximum of 6 flight segments.\n\nOpen-Jaw itineraries must be supported.\n\nMulti-City segment dates must remain chronological.\n\nFlexible Date Search functionality must be supported.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Past dates must remain disabled. Round Trip must require Departure and Return Dates. Return Date must be later than Departure Date. One-Way search must require only Departure Date. Multi-City search must support a maximum of 6 flight segments. Open-Jaw itineraries must be supported. Multi-City segment dates must remain chronological. Flexible Date Search functionality must be supported."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-12T10:15:46.596Z",
+      "isNew": false,
+      "inSprint": false
+    },
+    "AIT-11": {
+      "key": "AIT-11",
+      "id": "10046",
+      "summary": "Reset password via email with 30-minute expiration link",
+      "updated": "2026-11-04T01:58:24.210+0530",
+      "requirement": {
+        "storyId": "AIT-11",
+        "title": "Reset password via email with 30-minute expiration link",
+        "description": "Users who forget their password need a way to regain access to their account by requesting a password reset via email. The system should send a reset link to the user, and the link must expire after 30 minutes.\nAcceptance Criteria:\n- User can request a password reset via email to regain access to their account\n- System sends a password reset email containing a reset link\n- The password reset link expires 30 minutes after it is issued",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": ": - User can request a password reset via email to regain access to their account - System sends a password reset email containing a reset link - The password reset link expires 30 minutes after it is issued"
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-12T10:15:46.596Z",
+      "isNew": false,
+      "inSprint": false
+    },
+    "AIT-5": {
+      "key": "AIT-5",
+      "id": "10040",
+      "summary": "Global Lounge Access for JVALUE and JGVALUE",
+      "updated": "2026-11-03T13:57:13.852+0530",
+      "requirement": {
+        "storyId": "AIT-5",
+        "title": "Global Lounge Access for JVALUE and JGVALUE",
+        "description": "DescriptionAs a business value user, I should be able to purchase lounge access for global airports for business value for both booking and post-booking flows, just like we have for AUH and LHR lounge.\nDetailsCurrently LOV has been filed in the AUH office ID for Business Value (JVALUE and JGVALUE) for global airports.\n\nBased on this, we have to allow purchase of lounge access at these global airports.\n\nThis will be allowed for purchase only for Business Value fare brands.\n\nLounge access ancillary tile needs to be shown both in the booking flow and in the post-booking flow under the Extras section.\n\nOn the internal lounge ancillary page, details of the lounge for the particular airport must be displayed.\n\nAdditional RequirementsImages will be available for every outstation lounge and should be configurable via AEM.\n\nOne generic image should be displayed where no airport-specific image is configured.\n\nAbility to configure heading, sub-heading, and amenities content for each global airport in AEM.\n\nFor each global airport, users should be able to select the lounge for one or more passengers, similar to the current flow.\n\nDiscount (if applicable) should be displayed for lounge prices.\n\nFeature should work for both purchasable and complimentary lounge scenarios.\n\nLazy loading should be implemented for this feature similar to the Residence image implementation.\n\nExisting rules for AUH & LHR lounges must be maintained.\n\nExisting validation pop-up behavior for non-selection of lounge on JVALUE & JGVALUE fares must be maintained.\n\nUser StoryStory 1As a business value user, when I am booking a flight, I want to purchase lounge access for global airports so that I can enjoy the lounge facilities.\nStory 2As a business value user, when I have completed my booking, I want the option to purchase lounge access so that I can enhance my travel experience.\nContextThis issue addresses the need for lounge access purchases for global airports under the Business Value fare brands JVALUE and JGVALUE.\nCurrently, lounge access is only available for AUH and LHR.\nAcceptance CriteriaLounge access must be purchasable for global airports for the JVALUE and JGVALUE fare brands.\n\nLounge access ancillary tile must be visible in:\nBooking flow\n\nPost-booking flow (Extras section)\n\nInternal lounge ancillary page must display airport-specific lounge details.\n\nLounge images for every outstation lounge must be manageable via AEM.\n\nGeneric image must be displayed when no airport-specific image exists.\n\nConfigurable content in AEM must include:\nHeading\n\nSub-heading\n\nAmenities\n\nPrices for each lounge airport should be displayed.\n\nUsers must be able to select lounge access for one or more passengers.\n\nDiscounted prices (when applicable) must be shown.\n\nBoth purchasable and complimentary lounge scenarios must be supported.\n\nExisting AUH and LHR lounge functionality must remain unchanged.\n\nExisting validation pop-up behavior for lounge non-selection on JVALUE/JGVALUE fares must remain unchanged.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Lounge access must be purchasable for global airports for the JVALUE and JGVALUE fare brands. Lounge access ancillary tile must be visible in: Booking flow Post-booking flow (Extras section) Internal lounge ancillary page must display airport-specific lounge details. Lounge images for every outstation lounge must be manageable via AEM. Generic image must be displayed when no airport-specific image exists. Configurable content in AEM must include: Heading Sub-heading Amenities Prices for each lounge airport should be displayed. Users must be able to select lounge access for one or more passengers. Discounted prices (when applicable) must be shown. Both purchasable and complimentary lounge scenarios must be supported. Existing AUH and LHR lounge functionality must remain unchanged. Existing validation pop-up behavior for lounge non-selection on JVALUE/JGVALUE fares must remain unchanged."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-22T07:40:12.070Z",
+      "isNew": false,
+      "inSprint": true
+    },
+    "AIT-10": {
+      "key": "AIT-10",
+      "id": "10045",
+      "summary": "Guided Search Validation & Flight Availability Search",
+      "updated": "2026-11-04T11:19:00.039+0530",
+      "requirement": {
+        "storyId": "AIT-10",
+        "title": "Guided Search Validation & Flight Availability Search",
+        "description": "DescriptionAs a customer,\nI want the system to guide me through missing search information and return available flights,\nso that I can successfully complete my booking journey.\nDetailsSearch button shall always be visible.\n\nSearch shall validate all mandatory fields before execution.\n\nIf required information is missing, system shall guide user sequentially.\n\nFlight availability search shall execute only after successful validation.\n\nSearch results shall display available flight options.\n\nAdditional RequirementsMissing required fields shall automatically open when Search is clicked.\n\nLoading state shall be displayed while services are processing.\n\nError handling shall support business and technical failures.\n\nUser StoriesStory 1As a customer, when mandatory information is missing, I want the system to guide me to complete required fields so that I can finish my search successfully.\nStory 2As a customer, when my search criteria is valid, I want to view available flight options so that I can choose the most suitable itinerary.\nContextFlight search is the final validation point before customers continue to booking. All airline business rules must be validated before availability services are called.\nAcceptance CriteriaSearch button must remain visible at all times.\n\nClicking Search with missing information must open the first missing mandatory field.\n\nSystem must continue guiding the customer until all required information is completed.\n\nSearch must execute automatically after all validations pass.\n\nSystem must validate:\nAirports\n\nDates\n\nPassenger Rules\n\nPromo Codes\n\nJourney Type Rules\n\nLoading indicator must be shown while search is processing.\n\nSearch results must display:\nFlight Number\n\nOrigin\n\nDestination\n\nDeparture Time\n\nArrival Time\n\nDuration\n\nStops\n\nCabin Class\n\nFare Family\n\nPrice\n\nLoyalty Eligibility\n\n\"No Flights Available\" message must be displayed when no results are returned.\n\nService unavailable message must be displayed when search service fails.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Search button must remain visible at all times. Clicking Search with missing information must open the first missing mandatory field. System must continue guiding the customer until all required information is completed. Search must execute automatically after all validations pass. System must validate: Airports Dates Passenger Rules Promo Codes Journey Type Rules Loading indicator must be shown while search is processing. Search results must display: Flight Number Origin Destination Departure Time Arrival Time Duration Stops Cabin Class Fare Family Price Loyalty Eligibility \"No Flights Available\" message must be displayed when no results are returned. Service unavailable message must be displayed when search service fails."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-22T07:40:12.070Z",
+      "isNew": false,
+      "inSprint": true
+    },
+    "AIT-1": {
+      "key": "AIT-1",
+      "id": "10004",
+      "summary": "Display Transaction Currency Alongside Default Wallet Currency",
+      "updated": "2026-11-03T13:57:16.464+0530",
+      "requirement": {
+        "storyId": "AIT-1",
+        "title": "Display Transaction Currency Alongside Default Wallet Currency",
+        "description": "Description\nAs a wallet user,\nI want to see the transacting currency displayed alongside my default wallet currency on transaction list and details pages,\nso that I can clearly understand the currency I actually transacted in, avoid confusion, and feel confident that I didn't transact in the wrong currency by mistake.\nUsers set a default wallet currency (e.g., AED), but may transact in a different currency (e.g., INR). Today, values are shown in the default currency only, which creates confusion and dissatisfaction. Users might think a transaction was processed in the default currency rather than the transacting currency.\nWe need to show both: default currency and the original transacting currency amount (in brackets) wherever transactions appear in L1, L2 & L3 Pages.\nExample:\nAED 120.00 (INR 2,700.00)\nAcceptance CriteriaIf the user has transacted in a different currency other than the one in default currency, then display that currency in the transaction list.\n\nThe default currency will still be displayed and below that in brackets the amount will be displayed in the currency of transaction.\n\nIn case where the default currency and the currency of transaction are same, then only display the default currency.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "If the user has transacted in a different currency other than the one in default currency, then display that currency in the transaction list. The default currency will still be displayed and below that in brackets the amount will be displayed in the currency of transaction. In case where the default currency and the currency of transaction are same, then only display the default currency."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-12T10:15:46.596Z",
+      "isNew": false,
+      "inSprint": false
+    },
+    "AIT-2": {
+      "key": "AIT-2",
+      "id": "10005",
+      "summary": "As a traveler, I want to manage passenger count before searching for flights so that search results reflect the correct number of passengers.",
+      "updated": "2026-11-03T13:54:49.464+0530",
+      "requirement": {
+        "storyId": "AIT-2",
+        "title": "As a traveler, I want to manage passenger count before searching for flights so that search results reflect the correct number of passengers.",
+        "description": "The system should allow users to update passenger count from the flight search widget and retain the selected values during search.\nThis functionality is critical for accurate fare calculation and search results.AC1\nGiven the user is on the homepageWhen the passenger selector is openedThen Passenger Selection dialog should be displayed.\nAC2\nGiven Passenger Selection is openWhen the user increases Adult countThen Adult passenger count should increase.\nAC3\nGiven Passenger Selection is openWhen the user decreases Adult countThen Adult passenger count should decrease.\nAC4\nGiven passengers are selectedWhen the selector is closedThen selected passenger count should be displayed on the homepage.\nAC5\nGiven passengers are selectedWhen the user performs flight searchThen selected passenger count should be retained.",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "Given the user is on the homepageWhen the passenger selector is openedThen Passenger Selection dialog should be displayed."
+          },
+          {
+            "id": "AC2",
+            "description": "Given Passenger Selection is openWhen the user increases Adult countThen Adult passenger count should increase."
+          },
+          {
+            "id": "AC3",
+            "description": "Given Passenger Selection is openWhen the user decreases Adult countThen Adult passenger count should decrease."
+          },
+          {
+            "id": "AC4",
+            "description": "Given passengers are selectedWhen the selector is closedThen selected passenger count should be displayed on the homepage."
+          },
+          {
+            "id": "AC5",
+            "description": "Given passengers are selectedWhen the user performs flight searchThen selected passenger count should be retained."
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-12T10:15:46.596Z",
+      "isNew": false,
+      "inSprint": false
+    },
+    "AIT-3": {
+      "key": "AIT-3",
+      "id": "10006",
+      "summary": "Wallet Status Visibility with Create/Connect Wallet Actions",
+      "updated": "2026-11-03T13:57:10.713+0530",
+      "requirement": {
+        "storyId": "AIT-3",
+        "title": "Wallet Status Visibility with Create/Connect Wallet Actions",
+        "description": "As a user,\nI want to see what my wallet's status is\nSo that I can take action on either creating it/connecting it.\nAcceptance CriteriaAs a logged-in user, when I land into the Account screen, I should be presented the option to either create a wallet or connect a wallet.\n\nAs a new user, who has joined an EYG account, the option to create the wallet will be presented.\n\nAs a user who does not have any Etihad account created with the same email ID as per the EYG account, the option to create the wallet should be presented.\n\nFor users who have an EYG account and an Etihad credit account with the same email ID, the option to connect the wallet will be presented.\n\nBoth the create & connect wallet flow remain as-is.\n\nOnce the wallet is created/connected, the wallet card will be presented and tapping on it will present the user with the wallet page.\n\nThe benefits of wallet creation/connection should be displayed if the user has neither created a wallet nor connected a wallet. These benefits will be configurable.\n\nNotesPlease use the same design for the Create Wallet banner/header as used for Connect Wallet.\n\nKeep the design ready and adaptable for future changes.\n\nBenefits section should be configurable.\n\nReference: Geo Joseph Rashinder Singh\nFigma Design (Web):https://www.figma.com/design/S9rgAJqzaWoYBHt0yic5JxS/Digital-wallet?node-id=9580-24615&t=ACg3XFTJJG99bhfTv-0",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": "As a logged-in user, when I land into the Account screen, I should be presented the option to either create a wallet or connect a wallet. As a new user, who has joined an EYG account, the option to create the wallet will be presented. As a user who does not have any Etihad account created with the same email ID as per the EYG account, the option to create the wallet should be presented. For users who have an EYG account and an Etihad credit account with the same email ID, the option to connect the wallet will be presented. Both the create & connect wallet flow remain as-is. Once the wallet is created/connected, the wallet card will be presented and tapping on it will present the user with the wallet page. The benefits of wallet creation/connection should be displayed if the user has neither created a wallet nor connected a wallet. These benefits will be configurable. NotesPlease use the same design for the Create Wallet banner/header as used for Connect Wallet. Keep the design ready and adaptable for future changes. Benefits section should be configurable. Reference: Geo Joseph Rashinder Singh Figma Design (Web):https://www.figma.com/design/S9rgAJqzaWoYBHt0yic5JxS/Digital-wallet?node-id=9580-24615&t=ACg3XFTJJG99bhfTv-0"
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-12T10:15:46.596Z",
+      "isNew": false,
+      "inSprint": false
+    },
+    "AIT-12": {
+      "key": "AIT-12",
+      "id": "10047",
+      "summary": "Display Red Eye flights (00:00–02:59) in a dedicated Next Day Departure section on search results",
+      "updated": "2026-11-04T11:18:54.770+0530",
+      "requirement": {
+        "storyId": "AIT-12",
+        "title": "Display Red Eye flights (00:00–02:59) in a dedicated Next Day Departure section on search results",
+        "description": "When flight search results include Red Eye options departing after midnight and before 03:00 AM in the local time of the departure station, these flights must be clearly identified as next-day departures. On the flight selection/search results page, the experience should separate these eligible flights from flights belonging to the user-selected travel date by grouping them under a dedicated \"Next Day Departure\" section while still allowing users to view flight details and fare options.\nAcceptance Criteria:\n- Given the user is on the flight search results/selection page and results contain at least one flight departing after 12:00 AM and before 03:00 AM local departure-station time, a dedicated \"Next Day Departure\" section is displayed\n- Flights departing after 12:00 AM and before 03:00 AM local departure-station time are grouped within the \"Next Day Departure\" section\n- Eligible next-day flights are clearly separated from flights belonging to the selected travel date\n- Flight details remain available for flights displayed in the \"Next Day Departure\" section\n- Fare options remain available for flights displayed in the \"Next Day Departure\" section",
+        "acceptanceCriteria": [
+          {
+            "id": "AC1",
+            "description": ": - Given the user is on the flight search results/selection page and results contain at least one flight departing after 12:00 AM and before 03:00 AM local departure-station time, a dedicated \"Next Day Departure\" section is displayed - Flights departing after 12:00 AM and before 03:00 AM local departure-station time are grouped within the \"Next Day Departure\" section - Eligible next-day flights are clearly separated from flights belonging to the selected travel date - Flight details remain available for flights displayed in the \"Next Day Departure\" section - Fare options remain available for flights displayed in the \"Next Day Departure\" section"
+          }
+        ]
+      },
+      "firstSeenAt": "2026-11-10T08:59:49.479Z",
+      "lastSyncedAt": "2026-11-22T07:40:12.070Z",
+      "isNew": false,
+      "inSprint": true
+    }
+  }
+}
